@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0B1024; --card:#141B3A; --card2:#1B2450; --line:rgba(255,255,255,.12);
-  --y:#F5CF4F; --red:#E5484D; --white:#F5F5F5; --text:#EEF1FF; --muted:#9EA7CC;
+  --bg:#0B1024; --card:#141B3A; --line:rgba(255,255,255,.10);
+  --y:#F5CF4F; --red:#E5484D; --white:#F5F5F5; --text:#EEF1FF; --muted:#8F98BF;
   --hh:110px;
 }
 *{box-sizing:border-box}
@@ -21,243 +21,212 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; color:var(--text); background:var(--bg);
   font-family:'M PLUS Rounded 1c','Noto Sans JP','Hiragino Sans',system-ui,sans-serif;
-  font-size:16px; line-height:1.75; font-weight:500;
+  font-size:17px; line-height:1.8; font-weight:500;
   background-image:
-    radial-gradient(ellipse 80% 40% at 10% -5%, rgba(229,72,77,.20), transparent 60%),
-    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(245,207,79,.13), transparent 60%);
+    radial-gradient(ellipse 80% 40% at 10% -5%, rgba(229,72,77,.18), transparent 60%),
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgba(245,207,79,.10), transparent 60%);
   background-attachment:fixed; min-height:100vh;
 }
 a{color:var(--y)}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.d{font-family:'Dela Gothic One',sans-serif;font-weight:400;letter-spacing:.02em}
 .muted{color:var(--muted)}
 .hide{display:none!important}
 
 /* ===== header ===== */
-header{position:sticky;top:0;z-index:50;background:rgba(11,16,36,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-.hbar{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 6px}
-.logo{font-family:'Dela Gothic One',sans-serif;font-size:21px;color:#fff;text-decoration:none;line-height:1.2;white-space:nowrap}
+header{position:sticky;top:0;z-index:50;background:rgba(11,16,36,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hbar{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px 8px}
+.logo{font-family:'Dela Gothic One',sans-serif;font-size:20px;color:#fff;text-decoration:none;line-height:1.2;white-space:nowrap}
 .logo span{color:var(--y)}
-.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--y);color:#1d1600;border-radius:999px;padding:3px 12px;font-weight:800;font-size:15px;text-decoration:none;font-variant-numeric:tabular-nums}
+.tchip{display:inline-flex;align-items:center;gap:4px;background:var(--y);color:#1d1600;border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;text-decoration:none;font-variant-numeric:tabular-nums}
 .tchip.done{background:var(--red);color:#fff;animation:blink .6s steps(1) infinite}
-nav.tabs{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 8px 8px}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;padding:5px 2px 6px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:12px;font-weight:800;line-height:1.25;transition:background .15s}
+nav.tabs{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 10px 10px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;padding:6px 2px 7px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:800;line-height:1.3}
 nav.tabs a .i{font-size:20px;line-height:1.3}
 nav.tabs a.on{background:var(--y);color:#1d1600}
 
 /* ===== layout ===== */
-main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+main{max-width:640px;margin:0 auto;padding:12px 20px 64px}
 .page{display:none;animation:fadein .25s ease}
 .page.on{display:block}
 @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h2.pt{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:26px;margin:18px 0 6px;line-height:1.3}
-h2.pt::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--y);margin-top:8px}
-h3.st{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:19px;margin:26px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
-.lead{font-size:15px;color:var(--muted);margin:4px 0 0}
-
-/* ===== home ===== */
-.hero{text-align:center;padding:26px 8px 6px}
-.hero .kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--y);border:1px solid rgba(245,207,79,.5);border-radius:999px;padding:2px 14px}
-.hero h1{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(40px,12vw,64px);line-height:1.15;margin:12px 0 6px;color:#fff;text-shadow:0 4px 0 rgba(229,72,77,.85),0 0 30px rgba(245,207,79,.25)}
-.vsline{display:flex;justify-content:center;gap:10px;margin:10px 0 4px;font-weight:800}
-.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 14px;font-weight:800;font-size:15px}
-.pill.red{background:var(--red);color:#fff}
-.pill.white{background:rgba(245,245,245,.16);border:2px solid var(--white);color:#fff}
-.info{display:grid;gap:10px}
-.info .r{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:baseline}
-.info .k{font-size:13px;font-weight:800;color:var(--y)}
-.info .v{font-size:17px;font-weight:700}
-.info .v small{display:block;font-size:14px;color:var(--muted);font-weight:500}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:14px;padding:13px 16px;font-weight:800;font-size:16px;text-decoration:none;background:var(--y);color:#1d1600;margin-top:14px}
+h2.pt{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:28px;margin:28px 0 24px;line-height:1.3}
+h3.st{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:20px;margin:48px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin:0 0 20px}
+.planbadge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,207,79,.5);background:rgba(245,207,79,.08);color:var(--y);border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px}
+.planbadge small{color:var(--muted);font-weight:700;font-size:13px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:16px;padding:15px 16px;font-weight:800;font-size:16px;text-decoration:none;background:var(--y);color:#1d1600;margin-top:20px}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.danger{background:var(--red);color:#fff}
 .btn:active{transform:scale(.98)}
-.nowcard{position:relative;overflow:hidden;border:2px solid var(--y);background:linear-gradient(160deg,#1d2652,#141B3A);box-shadow:0 0 0 4px rgba(245,207,79,.12),0 10px 40px rgba(245,207,79,.12)}
-.badge-now{display:inline-flex;align-items:center;gap:6px;background:var(--y);color:#1d1600;font-family:'Dela Gothic One',sans-serif;font-size:15px;border-radius:8px;padding:1px 10px;letter-spacing:.08em}
-.badge-now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
-.nowtitle{font-family:'Dela Gothic One',sans-serif;font-size:clamp(28px,8.5vw,40px);line-height:1.25;margin:10px 0 2px;color:#fff}
-.nowtime{font-weight:800;font-size:18px;color:var(--y);font-variant-numeric:tabular-nums}
-.nownote{color:var(--text);font-size:16px;margin-top:2px}
-.prog{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 6px}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--y),#ffe48a);border-radius:5px;transition:width .5s}
-.remain{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:700}
-.remain b{color:#fff;font-size:18px}
-.nextcard{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
-.badge-next{font-family:'Dela Gothic One',sans-serif;font-size:13px;border:1px solid var(--muted);color:var(--muted);border-radius:8px;padding:1px 8px;letter-spacing:.08em}
-.nexttitle{font-weight:800;font-size:19px;line-height:1.4}
-.nexttime{font-size:14px;color:var(--muted);font-weight:700}
-.countdown{text-align:center;padding:22px 12px}
-.countdown .lbl{font-weight:800;color:var(--muted)}
-.countdown .big{font-family:'Dela Gothic One',sans-serif;font-size:clamp(34px,11vw,54px);color:var(--y);line-height:1.3;margin:6px 0}
-.countdown .big small{font-size:.5em;color:#fff;margin:0 2px}
-.oath{background:linear-gradient(180deg,#18204a,#121838);border:1px solid rgba(245,207,79,.35);border-radius:18px;padding:20px 18px;position:relative}
-.oath .head{font-family:'Dela Gothic One',sans-serif;font-size:28px;color:var(--y);margin-bottom:8px}
-.oath p{margin:0 0 4px;font-size:17px;font-weight:700;line-height:1.85}
-.oath .sign{margin-top:14px;text-align:right;color:var(--muted);font-size:14px}
 
-/* ===== segmented ===== */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:5px;margin:14px 0}
-.seg button{border:0;background:transparent;border-radius:12px;padding:9px 6px;color:var(--muted);line-height:1.3}
-.seg button b{display:block;font-size:16px;font-weight:800}
-.seg button small{font-size:12px;font-weight:700}
-.seg button.on{background:var(--y);color:#1d1600}
+/* ===== home ===== */
+.hero{text-align:center;padding:44px 0 36px}
+.hero h1{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(40px,12vw,60px);line-height:1.15;margin:0 0 18px;color:#fff;text-shadow:0 4px 0 rgba(229,72,77,.85)}
+.hero .date{font-weight:800;font-size:18px}
+.hero .date span{color:var(--muted);font-weight:700;font-size:15px;display:block;margin-top:2px}
+.nowcard{border:2px solid var(--y);background:linear-gradient(160deg,#1d2652,#141B3A);box-shadow:0 10px 40px rgba(245,207,79,.12);padding:28px 24px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:'Dela Gothic One',sans-serif;font-size:14px;border-radius:8px;padding:1px 10px;letter-spacing:.08em}
+.badge.now{background:var(--y);color:#1d1600}
+.badge.now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+.badge.next{border:1px solid var(--muted);color:var(--muted)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+.nowtitle{font-family:'Dela Gothic One',sans-serif;font-size:clamp(28px,8.5vw,38px);line-height:1.3;margin:18px 0 6px;color:#fff}
+.nowtime{font-weight:800;font-size:17px;color:var(--y);font-variant-numeric:tabular-nums}
+.prog{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin:24px 0 10px}
+.prog i{display:block;height:100%;background:var(--y);border-radius:4px;transition:width .5s}
+.remain{text-align:right;font-size:14px;color:var(--muted);font-weight:700}
+.remain b{color:#fff;font-size:20px;margin:0 2px}
+.nextcard{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
+.nexttitle{font-weight:800;font-size:18px;line-height:1.4}
+.nexttime{font-size:14px;color:var(--muted);font-weight:700}
+.countdown{text-align:center;padding:36px 20px}
+.countdown .lbl{font-weight:800;color:var(--muted);font-size:15px}
+.countdown .big{font-family:'Dela Gothic One',sans-serif;font-size:clamp(36px,11vw,52px);color:var(--y);line-height:1.3;margin:10px 0 0}
+.countdown .big small{font-size:.45em;color:#fff;margin:0 4px}
+.place{display:flex;flex-direction:column;gap:4px}
+.place .k{font-size:13px;font-weight:800;color:var(--muted)}
+.place .v{font-size:19px;font-weight:800}
+.place .s{font-size:15px;color:var(--muted);font-weight:700}
 
 /* ===== schedule ===== */
-.sched{display:grid;gap:10px;margin-top:6px}
-.srow{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--text);position:relative;transition:transform .1s}
+.sched{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.srow{display:grid;grid-template-columns:64px 1fr 18px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px;text-decoration:none;color:var(--text);position:relative}
 .srow:active{transform:scale(.985)}
-.srow .tm1{font-family:'Dela Gothic One',sans-serif;font-size:19px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
-.srow .tm2{font-size:13px;color:var(--muted);font-weight:700}
-.srow .tt{font-weight:800;font-size:17px;line-height:1.4}
-.srow .nt{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
-.srow .go{font-size:12px;font-weight:800;color:var(--y);white-space:nowrap}
-.srow.break{background:rgba(255,255,255,.03);border-style:dashed;padding:9px 14px}
-.srow.break .tt{font-size:15px;color:var(--muted);font-weight:700}
-.srow.break .tm1{font-size:16px;color:var(--muted)}
-.srow.game{border-left:5px solid var(--y)}
-.srow.ceremony{border-left:5px solid #8EA2FF}
-.srow.past{opacity:.45}
-.srow.now{border:2px solid var(--y);background:linear-gradient(160deg,#2a2f52,#1b2250);box-shadow:0 0 0 3px rgba(245,207,79,.18),0 0 26px rgba(245,207,79,.45);animation:glow 1.6s ease-in-out infinite;opacity:1}
+.srow .tm{font-family:'Dela Gothic One',sans-serif;font-size:18px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.srow .tt{font-weight:800;font-size:17px;line-height:1.45}
+.srow .nt{font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px;font-weight:700}
+.srow .go{color:var(--y);font-weight:800;font-size:20px;text-align:right}
+.srow.break{background:transparent;border:0;padding:4px 18px}
+.srow.break .tt{font-size:14px;color:var(--muted);font-weight:700}
+.srow.break .tm{font-size:14px;color:var(--muted);font-family:inherit;font-weight:800}
+.srow.past{opacity:.4}
+.srow.now{border:2px solid var(--y);background:linear-gradient(160deg,#2a2f52,#1b2250);box-shadow:0 0 24px rgba(245,207,79,.4);opacity:1;animation:glow 1.6s ease-in-out infinite}
+.srow.break.now{padding:14px 18px}
 .srow.now .tt{color:var(--y)}
-.srow.now::before{content:"NOW";position:absolute;top:-10px;left:12px;background:var(--y);color:#1d1600;font-family:'Dela Gothic One',sans-serif;font-size:11px;border-radius:6px;padding:0 8px;letter-spacing:.1em}
-@keyframes glow{0%,100%{box-shadow:0 0 0 3px rgba(245,207,79,.18),0 0 18px rgba(245,207,79,.35)}50%{box-shadow:0 0 0 3px rgba(245,207,79,.35),0 0 34px rgba(245,207,79,.6)}}
+.srow.now::before{content:"NOW";position:absolute;top:-10px;left:16px;background:var(--y);color:#1d1600;font-family:'Dela Gothic One',sans-serif;font-size:11px;border-radius:6px;padding:0 8px;letter-spacing:.1em}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(245,207,79,.3)}50%{box-shadow:0 0 32px rgba(245,207,79,.6)}}
 
 /* ===== rules ===== */
-details.rule{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;scroll-margin-top:calc(var(--hh) + 12px);overflow:hidden}
-details.rule[open]{border-color:rgba(245,207,79,.55)}
-details.rule summary{list-style:none;display:grid;grid-template-columns:44px 1fr 24px;gap:10px;align-items:center;padding:14px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+details.rule{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0 0 14px;scroll-margin-top:calc(var(--hh) + 16px);overflow:hidden}
+details.rule[open]{border-color:rgba(245,207,79,.5)}
+details.rule summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 details.rule summary::-webkit-details-marker{display:none}
-details.rule summary .ic{font-size:30px;text-align:center;line-height:1}
-details.rule summary .tt{font-family:'Dela Gothic One',sans-serif;font-size:19px;line-height:1.35}
-details.rule summary .sub{display:block;font-family:'M PLUS Rounded 1c',sans-serif;font-size:13px;color:var(--muted);font-weight:700;margin-top:2px}
-details.rule summary .chev{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:transform .2s;font-size:12px}
-details.rule[open] summary .chev{transform:rotate(180deg);background:var(--y);color:#1d1600}
-.tag{display:inline-block;font-family:'M PLUS Rounded 1c',sans-serif;font-size:12px;font-weight:800;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:3px;background:rgba(245,207,79,.16);color:var(--y);border:1px solid rgba(245,207,79,.5);letter-spacing:0}
-.rbody{padding:0 16px 18px;border-top:1px solid var(--line)}
-.rbody h4{font-size:16px;font-weight:800;color:var(--y);margin:16px 0 4px}
-.rbody h5{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:18px;margin:22px 0 6px;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.06)}
-.rbody p{margin:8px 0}
-.rbody ul,.rbody ol{margin:6px 0;padding-left:1.3em}
-.rbody li{margin:5px 0}
-.rbody ol li::marker{font-weight:800;color:var(--y)}
-.rbody .time{display:inline-block;font-size:13px;font-weight:800;background:rgba(255,255,255,.08);border-radius:8px;padding:2px 10px;margin-top:12px}
-.warn{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.5);border-radius:12px;padding:10px 14px;margin:14px 0}
-.warn b{color:#ff8a8d}
-.quote{border-left:4px solid var(--y);padding:6px 12px;margin:10px 0;background:rgba(245,207,79,.06);border-radius:0 10px 10px 0;font-weight:700}
-.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
-.tbl th{font-size:12px;color:var(--muted);text-align:left;font-weight:800;padding:6px 8px;border-bottom:1px solid var(--line)}
-.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-.tbl .kanji{font-family:'Dela Gothic One',sans-serif;font-size:22px}
-.parts{display:flex;flex-wrap:wrap;gap:5px}
-.parts span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:18px;font-weight:800}
-.parts.hz span{background:rgba(255,255,255,.02);border-style:dashed;color:var(--muted)}
-.tm{font-weight:800;border-radius:6px;padding:0 4px;white-space:nowrap}
-.tm.red{background:rgba(229,72,77,.22);color:#ff8f92}
-.tm.white{background:rgba(245,245,245,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(245,245,245,.6)}
+details.rule summary .ic{font-size:28px;line-height:1}
+details.rule summary .tt{flex:1;font-family:'Dela Gothic One',sans-serif;font-size:19px;line-height:1.35}
+details.rule summary .chev{color:var(--muted);transition:transform .2s;font-size:14px}
+details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
+.rbody{padding:4px 22px 28px}
+.rbody .time{display:inline-block;font-size:14px;font-weight:800;color:var(--y);background:rgba(245,207,79,.1);border-radius:999px;padding:3px 14px;margin-bottom:8px}
+.rbody h5{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:17px;margin:36px 0 12px;color:#fff}
+.rbody ul{list-style:none;margin:0;padding:0}
+.rbody ul li{position:relative;padding-left:20px;margin:12px 0;line-height:1.7}
+.rbody ul li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--y)}
+.rbody ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.rbody ol li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:12px;margin:16px 0;align-items:start}
+.rbody ol li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:rgba(245,207,79,.15);color:var(--y);font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.rbody ol li b{display:block;line-height:1.5}
+.rbody ol li small{display:block;color:var(--muted);font-size:14px;font-weight:700;line-height:1.6;margin-top:2px}
+.warn{background:rgba(229,72,77,.10);border-radius:16px;padding:16px 18px;margin-top:32px}
+.warn b{color:#ff8a8d;font-size:15px}
+.warn ul li::before{background:#ff8a8d!important}
+.odai{display:grid;gap:12px;margin-top:20px}
+.odai .o{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}
+.odai .kanji{font-family:'Dela Gothic One',sans-serif;font-size:24px;min-width:64px}
+.parts{display:flex;flex-wrap:wrap;gap:6px}
+.parts span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:9px;background:rgba(255,255,255,.08);font-size:17px;font-weight:800}
+.parts.hz span{background:transparent;border:1px dashed rgba(255,255,255,.25);color:var(--muted)}
+.tm-red,.tm-white{font-weight:800;border-radius:6px;padding:0 5px;white-space:nowrap}
+.tm-red{background:rgba(229,72,77,.22);color:#ff9497}
+.tm-white{background:rgba(245,245,245,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(245,245,245,.6)}
 
 /* ===== score ===== */
-.board{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:14px}
-.side{border-radius:20px;padding:14px 8px 12px;text-align:center}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{border-radius:22px;padding:22px 8px 18px;text-align:center}
 .side .nm{font-weight:800;font-size:15px}
-.side .pts{font-family:'Dela Gothic One',sans-serif;font-size:clamp(46px,15vw,88px);white-space:nowrap;line-height:1.1;font-variant-numeric:tabular-nums}
-.side .pts small{font-size:.24em;margin-left:2px}
-.side.red{background:linear-gradient(160deg,#ef5a5f,#b5262c);color:#fff;box-shadow:0 8px 30px rgba(229,72,77,.35)}
-.side.white{background:linear-gradient(160deg,rgba(255,255,255,.26),rgba(255,255,255,.12));border:2px solid var(--white);color:#fff;box-shadow:0 8px 30px rgba(255,255,255,.12)}
-.side.lead{outline:3px solid var(--y);outline-offset:3px}
-.vs{display:grid;place-items:center;font-family:'Dela Gothic One',sans-serif;color:var(--y);font-size:20px}
-.sbar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.08);margin:16px 0 6px}
-.sbar i{display:block;height:100%;transition:width .5s}
-.sbar .r{background:var(--red)} .sbar .w{background:var(--white)}
-.smeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700}
-.verdict{text-align:center;font-weight:800;font-size:18px;margin:14px 0 0;padding:10px;border-radius:14px;background:rgba(245,207,79,.1);border:1px solid rgba(245,207,79,.4);color:var(--y)}
+.side .pts{font-family:'Dela Gothic One',sans-serif;font-size:clamp(50px,16vw,84px);line-height:1.15;white-space:nowrap;margin-top:6px}
+.side .pts small{font-size:.24em;margin-left:3px}
+.side.red{background:linear-gradient(160deg,#ef5a5f,#b5262c);color:#fff}
+.side.white{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.10));border:2px solid var(--white);color:#fff}
+.side.lead{outline:3px solid var(--y);outline-offset:4px}
+.verdict{text-align:center;font-weight:800;font-size:17px;margin:32px 0 40px;color:var(--y)}
 .verdict.big{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:24px}
-.sitem{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line)}
-.sitem:last-child{border-bottom:0}
-.sitem .n{font-weight:800;font-size:16px}
-.sitem .p{font-size:13px;color:var(--muted);font-weight:800;white-space:nowrap}
-.res{min-width:88px;text-align:center;border-radius:10px;padding:3px 8px;font-weight:800;font-size:14px;white-space:nowrap}
-.res.none{color:var(--muted);background:rgba(255,255,255,.05)}
+.sitem{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sitem:first-child{padding-top:0}
+.sitem:last-child{border-bottom:0;padding-bottom:0}
+.sitem .n{flex:1;font-weight:800;font-size:16px}
+.sitem .p{font-size:13px;color:var(--muted);font-weight:800}
+.res{min-width:76px;text-align:center;border-radius:10px;padding:3px 8px;font-weight:800;font-size:14px;white-space:nowrap}
+.res.none{color:var(--muted)}
 .res.red{background:var(--red);color:#fff}
-.res.white{background:rgba(245,245,245,.18);border:2px solid var(--white);color:#fff}
-.sync{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;font-weight:700}
-.sync .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:1px}
+.res.white{background:var(--white);color:#0B1024}
+.sync{font-size:12px;color:var(--muted);text-align:center;margin-top:28px;font-weight:700}
+.sync .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:1px}
 .sync.online .dot{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
 .sync.offline .dot{background:var(--red)}
 
 /* ===== staff ===== */
-.staffwarn{background:rgba(245,207,79,.1);border:1px solid rgba(245,207,79,.45);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin-top:10px}
-.entry{padding:12px 0;border-bottom:1px solid var(--line)}
-.entry:last-child{border-bottom:0}
-.entry .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:16px;padding:16px 6px;color:var(--muted);line-height:1.4}
+.seg button b{display:block;font-size:18px;font-weight:800}
+.seg button small{font-size:12px;font-weight:700}
+.seg button.on{background:var(--y);color:#1d1600;border-color:var(--y)}
+.entry{padding:20px 0;border-bottom:1px solid var(--line)}
+.entry:first-child{padding-top:0}
+.entry:last-child{border-bottom:0;padding-bottom:0}
+.entry .h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .entry .h b{font-size:17px}
 .entry .h span{font-size:13px;color:var(--muted);font-weight:800}
-.win2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.win2 button{border-radius:14px;padding:13px 6px;font-weight:800;font-size:16px;background:transparent;transition:all .12s}
-.win2 .wr{border:2px solid var(--red);color:#ff8f92}
+.win2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.win2 button{border-radius:14px;padding:14px 6px;font-weight:800;font-size:16px;background:transparent}
+.win2 .wr{border:2px solid var(--red);color:#ff9497}
 .win2 .ww{border:2px solid rgba(245,245,245,.7);color:#fff}
-.win2 .wr.on{background:var(--red);color:#fff;box-shadow:0 4px 18px rgba(229,72,77,.5)}
-.win2 .ww.on{background:var(--white);color:#0B1024;border-color:var(--white);box-shadow:0 4px 18px rgba(255,255,255,.3)}
+.win2 .wr.on{background:var(--red);color:#fff}
+.win2 .ww.on{background:var(--white);color:#0B1024;border-color:var(--white)}
 .win2 .on::after{content:" ✓"}
-.confirm{margin-top:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.6);border-radius:14px;padding:14px}
-.confirm p{margin:0 0 4px;font-weight:800}
-.confirm .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.confirm .row2 .btn{margin-top:10px}
-.chk{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.chk:last-child{border-bottom:0}
-.chk input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);margin:0;display:grid;place-items:center;cursor:pointer;background:transparent}
+.confirm{margin-top:20px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.6);border-radius:16px;padding:18px}
+.confirm p{margin:0;font-weight:800}
+.confirm .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--muted);margin:1px 0 0;display:grid;place-items:center;cursor:pointer;background:transparent}
 .chk input:checked{background:var(--y);border-color:var(--y)}
 .chk input:checked::after{content:"✓";color:#1d1600;font-weight:800;font-size:17px;line-height:1}
 .chk input:checked + span{color:var(--muted);text-decoration:line-through}
-.chk span{font-weight:700;line-height:1.5;padding-top:1px}
-.progline{display:flex;align-items:center;gap:10px;font-weight:800}
+.chk span{font-weight:700;line-height:1.6;font-size:16px}
+.cgroup{font-size:13px;color:var(--y);font-weight:800;margin:28px 0 4px}
+.progline{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
 .progline .prog{flex:1;margin:0}
-.envelope{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-.env{border-radius:14px;padding:12px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
-.env .h{font-weight:800;margin-bottom:6px}
+.env + .env{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.env .h{font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.env .lbl{font-size:13px;color:var(--muted);font-weight:800;margin:14px 0 6px}
 
-/* ===== tools ===== */
-.tdisp{font-family:'Dela Gothic One',sans-serif;font-size:clamp(60px,20vw,150px);line-height:1.05;text-align:center;margin:8px 0;color:#fff;display:flex;justify-content:center}
+/* ===== timer ===== */
+.tdisp{font-family:'Dela Gothic One',sans-serif;font-size:clamp(60px,20vw,140px);line-height:1.05;text-align:center;margin:36px 0;color:#fff;display:flex;justify-content:center}
 .tdisp .dg{display:inline-block;width:.82em;text-align:center}
 .tdisp .cl{display:inline-block;width:.4em;text-align:center}
 .tdisp.warnc{color:var(--y)}
 .tdisp.endc{color:var(--red)}
-.tpre{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tpre button{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;padding:10px 0;font-weight:800;font-size:17px}
+.tpre{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tpre button{border:1px solid var(--line);background:transparent;border-radius:14px;padding:12px 0;font-weight:800;font-size:17px}
 .tpre button.on{background:var(--y);color:#1d1600;border-color:var(--y)}
-.tctl{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.tctl .btn{margin-top:12px}
-.opt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:700;margin-top:12px;cursor:pointer}
+.tctl{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.tctl .btn{margin-top:0}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);font-weight:700;margin-top:24px;cursor:pointer}
 .opt input{width:20px;height:20px;accent-color:var(--y)}
-.dice{display:flex;justify-content:center;gap:22px;margin:16px 0 6px}
-.die{width:96px;height:96px;border-radius:20px;background:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 8px 24px rgba(0,0,0,.4);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;gap:2px}
-.die i{display:block;width:17px;height:17px;border-radius:50%;margin:auto;background:transparent}
-.die i.p{background:#1a1f3a}
-.die.one i.p{background:var(--red);width:24px;height:24px}
-.die.roll{animation:shake .12s linear infinite}
-@keyframes shake{0%{transform:rotate(-8deg) translateY(-2px)}50%{transform:rotate(8deg) translateY(2px)}100%{transform:rotate(-8deg) translateY(-2px)}}
-.dres{text-align:center;min-height:86px}
-.dres .sum{font-family:'Dela Gothic One',sans-serif;font-size:34px;color:#fff}
-.dres .msg{font-weight:800;font-size:18px;color:var(--y)}
-.dres .msg.zoro{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:26px;animation:pop .4s ease}
-@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 
 /* ===== flash / toast / footer ===== */
 .flash{position:fixed;inset:0;z-index:200;display:none;place-items:center;text-align:center;animation:flashbg .5s steps(1) infinite;cursor:pointer}
 .flash.on{display:grid}
-.flash .t{font-family:'Dela Gothic One',sans-serif;font-size:clamp(38px,11vw,110px);white-space:nowrap;line-height:1.2}
-.flash .s{font-weight:800;font-size:16px;margin-top:10px}
+.flash .t{font-family:'Dela Gothic One',sans-serif;font-size:clamp(38px,11vw,100px);line-height:1.2;white-space:nowrap}
+.flash .s{font-weight:800;font-size:16px;margin-top:12px}
 @keyframes flashbg{0%{background:var(--red);color:#fff}50%{background:var(--y);color:#1d1600}}
 @keyframes blink{50%{opacity:.4}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0B1024;font-weight:800;font-size:14px;border-radius:999px;padding:10px 18px;opacity:0;transition:all .25s;z-index:150;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#fff;color:#0B1024;font-weight:800;font-size:14px;border-radius:999px;padding:11px 20px;opacity:0;transition:all .25s;z-index:150;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{max-width:760px;margin:0 auto;padding:20px 16px calc(36px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-footer a{color:var(--muted);font-size:12px}
+footer{max-width:640px;margin:0 auto;padding:28px 20px calc(44px + env(safe-area-inset-bottom));text-align:center}
+footer a{color:var(--muted);font-size:12px;opacity:.7}
 @media (min-width:700px){
-  .envelope{grid-template-columns:1fr 1fr}
   nav.tabs a{flex-direction:row;justify-content:center;gap:6px;font-size:14px;padding:8px}
-  nav.tabs a .i{font-size:18px}
+  nav.tabs a .i{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -267,14 +236,14 @@ footer a{color:var(--muted);font-size:12px}
 <header id="hdr">
   <div class="hbar">
     <a class="logo" href="#home">MKO体育祭 <span>2026</span></a>
-    <a id="tchip" class="tchip hide" href="#tools">⏱ <span></span></a>
+    <a id="tchip" class="tchip hide" href="#timer">⏱ <span></span></a>
   </div>
   <nav class="tabs" id="tabs">
     <a href="#home" data-p="home"><span class="i">🏠</span>ホーム</a>
     <a href="#program" data-p="program"><span class="i">📋</span>プログラム</a>
     <a href="#rules" data-p="rules"><span class="i">📖</span>ルール</a>
     <a href="#score" data-p="score"><span class="i">🏆</span>得点</a>
-    <a href="#tools" data-p="tools"><span class="i">⏱</span>ツール</a>
+    <a href="#timer" data-p="timer"><span class="i">⏱</span>タイマー</a>
   </nav>
 </header>
 
@@ -282,44 +251,37 @@ footer a{color:var(--muted);font-size:12px}
   <!-- ① ホーム -->
   <section class="page" id="page-home">
     <div class="hero">
-      <span class="kicker">SPORTS DAY 2026</span>
       <h1 id="homeTitle"></h1>
-      <div class="vsline"><span class="pill red">🔴 赤チーム</span><span class="pill white">⚪ 白チーム</span></div>
+      <div class="date" id="homeDate"></div>
     </div>
     <div id="nowArea"></div>
-    <div class="card info" id="infoCard"></div>
-    <h3 class="st">📣 選手宣誓</h3>
-    <div class="oath" id="oathHome"></div>
+    <div class="card place" id="placeCard"></div>
   </section>
 
   <!-- ② プログラム -->
   <section class="page" id="page-program">
     <h2 class="pt">プログラム</h2>
-    <p class="lead">競技のカードを押すと、その競技のルールが開きます。</p>
-    <div class="seg" id="planSeg"></div>
+    <div class="planbadge" id="progPlan"></div>
     <div class="sched" id="sched"></div>
   </section>
 
   <!-- ③ ルール -->
   <section class="page" id="page-rules">
     <h2 class="pt">ルール</h2>
-    <p class="lead">競技名を押すと開きます。</p>
     <div id="rulesList"></div>
   </section>
 
   <!-- ④ 得点 -->
   <section class="page" id="page-score">
     <h2 class="pt">得点</h2>
-    <p class="lead" id="scorePlanLbl"></p>
     <div id="scoreBoard"></div>
     <div class="card" id="scoreTable"></div>
     <div class="sync" id="syncLbl"></div>
   </section>
 
-  <!-- ツール -->
-  <section class="page" id="page-tools">
-    <h2 class="pt">ツール</h2>
-    <h3 class="st">⏱ タイマー</h3>
+  <!-- タイマー -->
+  <section class="page" id="page-timer">
+    <h2 class="pt">タイマー</h2>
     <div class="card">
       <div class="tpre" id="tpre"></div>
       <div class="tdisp" id="tdisp"></div>
@@ -329,142 +291,125 @@ footer a{color:var(--muted);font-size:12px}
       </div>
       <label class="opt"><input type="checkbox" id="tSound" checked> 0になったら音を鳴らす</label>
     </div>
-    <h3 class="st">🎲 サイコロ（チンチロ用）</h3>
-    <div class="card">
-      <div class="dice"><div class="die" id="die1"></div><div class="die" id="die2"></div></div>
-      <div class="dres" id="dres"><div class="msg muted">ボタンを押してサイコロを振ろう</div></div>
-      <button class="btn" id="dRoll">🎲 サイコロを振る</button>
-    </div>
   </section>
 
   <!-- ⑤ 幹事 -->
   <section class="page" id="page-staff">
     <h2 class="pt">幹事ページ</h2>
-    <div class="staffwarn">⚠️ ここは幹事用です。得点の入力はこのページだけでできます。</div>
 
-    <h3 class="st">🏆 得点の入力</h3>
+    <h3 class="st" style="margin-top:0">今日のプラン</h3>
     <div class="card">
-      <div class="muted" style="font-size:14px;font-weight:700">どちらのプランで得点を数える？</div>
-      <div class="seg" id="staffPlanSeg" style="margin-top:6px"></div>
+      <div class="seg" id="staffPlanSeg"></div>
+      <div class="sync" id="syncLbl2" style="margin-top:18px"></div>
+    </div>
+
+    <h3 class="st">得点の入力</h3>
+    <div class="card">
       <div id="staffEntries"></div>
-      <div id="staffTotal" style="margin-top:12px"></div>
-      <div class="sync" id="syncLbl2"></div>
-      <button class="btn ghost" id="resetAsk">🗑 得点をリセット</button>
-      <div class="confirm hide" id="resetBox">
-        <p>本当にリセットしますか？</p>
-        <div class="muted" style="font-size:14px">すべての競技の結果が消えます。元に戻せません。</div>
-        <div class="row2">
-          <button class="btn ghost" id="resetNo">やめる</button>
-          <button class="btn danger" id="resetYes">リセットする</button>
-        </div>
+    </div>
+    <button class="btn ghost" id="resetAsk" style="margin-top:0">得点をリセット</button>
+    <div class="confirm hide" id="resetBox">
+      <p>本当にリセットしますか？</p>
+      <div class="row2">
+        <button class="btn ghost" id="resetNo">やめる</button>
+        <button class="btn danger" id="resetYes">リセット</button>
       </div>
     </div>
 
-    <h3 class="st">🎒 持ち物チェックリスト</h3>
+    <h3 class="st">持ち物チェック</h3>
     <div class="card" id="checkCard"></div>
 
-    <h3 class="st">🀄 部首カードの中身</h3>
+    <h3 class="st">部首カードの中身</h3>
     <div class="card" id="radicalStaff"></div>
   </section>
 </main>
 
-<footer>
-  <div id="footInfo"></div>
-  <div style="margin-top:10px"><a href="#staff">幹事用ページ</a></div>
-</footer>
+<footer><a href="#staff">幹事用</a></footer>
 
-<div class="flash" id="flash"><div><div class="t">タイムアップ！</div><div class="s">画面をタップして閉じる</div></div></div>
+<div class="flash" id="flash"><div><div class="t">タイムアップ！</div><div class="s">タップで閉じる</div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* =====================================================================
    ★★★ ここから下の「データ」を書き換えると、サイトの中身が変わります ★★★
-   ・時間を変える      → PLANS の start / end
-   ・ルールを変える    → RULES
-   ・点数を変える      → SCORE_ITEMS
-   ・持ち物を変える    → CHECKLIST
-   ・全員で得点を共有  → SHARE.dbUrl に Firebase の URL を入れる
+   ・時間を変える    → PLANS の start / end / title
+   ・ルールを変える  → RULES
+   ・点数を変える    → SCORE_ITEMS
+   ・持ち物を変える  → CHECKLIST
    ===================================================================== */
 
 // ----- 大会の基本情報 -----
 const EVENT = {
   title: '🏆 MKO体育祭',
-  date: '2026-12-13',            // 開催日（年-月-日）
-  dateLabel: '2026年12月13日（日）',
-  start: '17:00',                // 開始
-  end: '19:00',                  // 終了
-  meet: '16:50',                 // 集合
+  date: '2026-12-13',             // 開催日（年-月-日）
+  dateLabel: '12月13日（日）',
+  start: '17:00',
+  end: '19:00',
+  meet: '16:50',
   place: 'フットサルロード戸田',
-  access: '戸田駅から歩いて約8分',
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=35.8122815,139.6680621&query_place_id=ChIJ58AyuiDrGGARNKX9vol9F_8',
-  oath: [
-    '宣誓！',
-    '私たち選手一同は、日ごろの運動不足に負けることなく、',
-    '筋肉痛を恐れず、ケガなく全力で楽しむことを誓います！',
-    'そして終わったあとのご飯を、いちばん楽しみにすることを誓います！'
-  ],
-  oathSign: '令和8年12月13日　選手代表　〇〇〇〇'
+  access: '戸田駅から徒歩8分',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=35.8122815,139.6680621&query_place_id=ChIJ58AyuiDrGGARNKX9vol9F_8'
 };
 
-// ----- 最初に表示するプラン（'A' か 'B'） -----
+// ----- 幹事がまだプランを選んでいないときに表示するプラン -----
 const DEFAULT_PLAN = 'A';
 
 // ----- タイムテーブル -----
-// type: 'game'=競技 / 'ceremony'=式 / 'break'=休憩など
+// type: 'game'=競技・式（大きく表示） / 'break'=休憩など（小さく表示）
 // rule: 押したときに開くルールのID（RULES の id）。無ければ null
 const PLANS = {
   A: {
     name: 'プランA', sub: 'フットボールあり',
     schedule: [
-      { start:'16:50', end:'17:00', title:'集合・着替え',                 note:'16:50までに集合！',            type:'break',    rule:null },
-      { start:'17:00', end:'17:08', title:'開会式（選手宣誓・チーム分け）', note:'くじ引きで紅白に分かれます',    type:'ceremony', rule:'opening' },
-      { start:'17:08', end:'17:12', title:'準備運動',                     note:'ケガ防止！しっかり伸ばそう',    type:'break',    rule:null },
-      { start:'17:12', end:'17:32', title:'バスケ🏀',                     note:'8分×2本',                      type:'game',     rule:'basket' },
-      { start:'17:32', end:'17:35', title:'休憩',                         note:'水分補給',                     type:'break',    rule:null },
-      { start:'17:35', end:'17:55', title:'フットボール⚽',               note:'8分×2本',                      type:'game',     rule:'football' },
-      { start:'17:55', end:'18:00', title:'休憩・ドッジの準備',            note:'',                             type:'break',    rule:null },
-      { start:'18:00', end:'18:20', title:'ドッジボール🔥',               note:'部首ドッジ8分 → 王様ドッジ8分', type:'game',     rule:'dodge' },
-      { start:'18:20', end:'18:25', title:'休憩・障害物の準備',            note:'',                             type:'break',    rule:null },
-      { start:'18:25', end:'18:45', title:'障害物リレー🏃',               note:'決勝コース',                   type:'game',     rule:'relay' },
-      { start:'18:45', end:'18:52', title:'閉会式',                       note:'優勝発表・MVP投票',             type:'ceremony', rule:'closing' },
-      { start:'18:52', end:'19:00', title:'片付け・撤収',                 note:'みんなで片付けよう',            type:'break',    rule:null }
+      { start:'16:50', end:'17:00', title:'集合・着替え',  note:'',                  type:'break', rule:null },
+      { start:'17:00', end:'17:08', title:'開会式',        note:'チーム分け',         type:'game',  rule:'opening' },
+      { start:'17:08', end:'17:12', title:'準備運動',      note:'',                  type:'break', rule:null },
+      { start:'17:12', end:'17:32', title:'バスケ🏀',      note:'8分×2本',           type:'game',  rule:'basket' },
+      { start:'17:32', end:'17:35', title:'休憩',          note:'',                  type:'break', rule:null },
+      { start:'17:35', end:'17:55', title:'フットボール⚽', note:'8分×2本',           type:'game',  rule:'football' },
+      { start:'17:55', end:'18:00', title:'休憩',          note:'',                  type:'break', rule:null },
+      { start:'18:00', end:'18:20', title:'ドッジボール🔥', note:'部首 8分 → 王様 8分', type:'game',  rule:'dodge' },
+      { start:'18:20', end:'18:25', title:'休憩',          note:'',                  type:'break', rule:null },
+      { start:'18:25', end:'18:45', title:'障害物リレー🏃', note:'決勝コース',         type:'game',  rule:'relay' },
+      { start:'18:45', end:'18:52', title:'閉会式',        note:'優勝発表・MVP',      type:'game',  rule:'closing' },
+      { start:'18:52', end:'19:00', title:'片付け',        note:'',                  type:'break', rule:null }
     ]
   },
   B: {
     name: 'プランB', sub: 'フットボールなし',
     schedule: [
-      { start:'16:50', end:'17:00', title:'集合・着替え',                 note:'16:50までに集合！',            type:'break',    rule:null },
-      { start:'17:00', end:'17:08', title:'開会式（選手宣誓・チーム分け）', note:'くじ引きで紅白に分かれます',    type:'ceremony', rule:'opening' },
-      { start:'17:08', end:'17:12', title:'準備運動',                     note:'ケガ防止！しっかり伸ばそう',    type:'break',    rule:null },
-      { start:'17:12', end:'17:35', title:'バスケ🏀',                     note:'10分×2本',                     type:'game',     rule:'basket' },
-      { start:'17:35', end:'17:40', title:'休憩・ドッジの準備',            note:'',                             type:'break',    rule:null },
-      { start:'17:40', end:'18:02', title:'ドッジボール🔥',               note:'部首ドッジ9分 → 王様ドッジ9分', type:'game',     rule:'dodge' },
-      { start:'18:02', end:'18:06', title:'休憩・障害物の準備',            note:'',                             type:'break',    rule:null },
-      { start:'18:06', end:'18:24', title:'障害物リレー 第1戦🎈',          note:'第1戦コース',                  type:'game',     rule:'relay' },
-      { start:'18:24', end:'18:28', title:'休憩・コースの入れ替え',        note:'',                             type:'break',    rule:null },
-      { start:'18:28', end:'18:45', title:'障害物リレー 決勝🏃',           note:'決勝コース',                   type:'game',     rule:'relay' },
-      { start:'18:45', end:'18:52', title:'閉会式',                       note:'優勝発表・MVP投票',             type:'ceremony', rule:'closing' },
-      { start:'18:52', end:'19:00', title:'片付け・撤収',                 note:'みんなで片付けよう',            type:'break',    rule:null }
+      { start:'16:50', end:'17:00', title:'集合・着替え',       note:'',                  type:'break', rule:null },
+      { start:'17:00', end:'17:08', title:'開会式',             note:'チーム分け',         type:'game',  rule:'opening' },
+      { start:'17:08', end:'17:12', title:'準備運動',           note:'',                  type:'break', rule:null },
+      { start:'17:12', end:'17:35', title:'バスケ🏀',           note:'10分×2本',          type:'game',  rule:'basket' },
+      { start:'17:35', end:'17:40', title:'休憩',               note:'',                  type:'break', rule:null },
+      { start:'17:40', end:'18:02', title:'ドッジボール🔥',      note:'部首 9分 → 王様 9分', type:'game',  rule:'dodge' },
+      { start:'18:02', end:'18:06', title:'休憩',               note:'',                  type:'break', rule:null },
+      { start:'18:06', end:'18:24', title:'障害物リレー 第1戦🎈', note:'第1戦コース',        type:'game',  rule:'relay' },
+      { start:'18:24', end:'18:28', title:'休憩',               note:'',                  type:'break', rule:null },
+      { start:'18:28', end:'18:45', title:'障害物リレー 決勝🏃',  note:'決勝コース',         type:'game',  rule:'relay' },
+      { start:'18:45', end:'18:52', title:'閉会式',             note:'優勝発表・MVP',      type:'game',  rule:'closing' },
+      { start:'18:52', end:'19:00', title:'片付け',             note:'',                  type:'break', rule:null }
     ]
   }
 };
 
 // ----- 得点（合計60点） -----
-// id は変えないでください（保存された結果とひもづいています）
+// id は変えないでください（入力した結果とひもづいています）
 const SCORE_ITEMS = {
   A: [
-    { id:'basket',      name:'バスケ🏀',           pts:10 },
-    { id:'football',    name:'フットボール⚽',     pts:10 },
-    { id:'radical',     name:'部首ドッジ🀄',       pts:10 },
-    { id:'king',        name:'王様ドッジ👑',       pts:15 },
-    { id:'relay_final', name:'障害物リレー🏃',     pts:15 }
+    { id:'basket',      name:'バスケ🏀',       pts:10 },
+    { id:'football',    name:'フットボール⚽', pts:10 },
+    { id:'radical',     name:'部首ドッジ🀄',   pts:10 },
+    { id:'king',        name:'王様ドッジ👑',   pts:15 },
+    { id:'relay_final', name:'障害物リレー🏃', pts:15 }
   ],
   B: [
-    { id:'basket',      name:'バスケ🏀',           pts:10 },
-    { id:'radical',     name:'部首ドッジ🀄',       pts:10 },
-    { id:'king',        name:'王様ドッジ👑',       pts:15 },
-    { id:'relay1',      name:'障害物 第1戦🎈',     pts:10 },
-    { id:'relay_final', name:'障害物 決勝🏃',      pts:15 }
+    { id:'basket',      name:'バスケ🏀',       pts:10 },
+    { id:'radical',     name:'部首ドッジ🀄',   pts:10 },
+    { id:'king',        name:'王様ドッジ👑',   pts:15 },
+    { id:'relay1',      name:'障害物 第1戦🎈', pts:10 },
+    { id:'relay_final', name:'障害物 決勝🏃',  pts:15 }
   ]
 };
 
@@ -476,104 +421,90 @@ const RADICAL = [
 ];
 
 // ----- ルール -----
-// 書き方: { h:'見出し' } { sub:'大きい見出し', tag:'ラベル' } { p:'文章' } { ul:[箇条書き] } { ol:[番号付き] }
-//         { warn:{ title:'', items:[] } } { quote:[行] } { time:'時間の目安' } { radicalTable:true } { link:{href:'#tools', text:''} }
-// 文章中の **太字** は太字に、「🔴赤」「⚪白」はチームカラーになります
+// plans: ['A'] ならプランAのときだけ表示。書かなければ両方で表示
+// 書き方: { sub:'小見出し' } { ul:[箇条書き] } { ol:[ ['名前','説明'], ... ] } { warn:[...] } { odai:true }
+// 文章中の「🔴赤」「⚪白」はチームカラーになります
 const RULES = [
-  { id:'opening', icon:'📣', title:'開会式・チーム分け', blocks:[
-    { h:'選手宣誓' },
-    { quote: EVENT.oath.concat([EVENT.oathSign]) },
-    { h:'チーム分け' },
+  { id:'opening', icon:'📣', title:'チーム分け', blocks:[
     { ul:[
-      '15人をくじ引きで🔴赤チームと⚪白チーム（8人と7人）に分ける',
-      '経験者が偏らないように、「経験者くじ」と「その他くじ」の2つに分けて引く'
+      'くじで🔴赤8人・⚪白7人に分かれる',
+      '「経験者くじ」と「その他くじ」を別々に引く'
     ]}
   ]},
-  { id:'basket', icon:'🏀', title:'バスケ', blocks:[
+  { id:'basket', icon:'🏀', title:'バスケ', time:{ A:'8分×2本', B:'10分×2本' }, blocks:[
     { ul:[
-      'コートに出るのは**5人**。残りは途中で自由に交代',
-      '**2本の合計点**が多いチームの勝ち'
-    ]},
-    { time:'⏱ プランA：8分×2本 ／ プランB：10分×2本' }
+      'コートに5人。交代は自由',
+      '2本の合計点で勝負'
+    ]}
   ]},
-  { id:'football', icon:'⚽', title:'フットボール', tag:'プランAのみ', blocks:[
+  { id:'football', icon:'⚽', title:'フットボール', plans:['A'], time:{ A:'8分×2本' }, blocks:[
     { ul:[
-      'ピッチに出るのは**5人**。ゴレイロ（キーパー）は交代で回す',
-      '**2本の合計点**が多いチームの勝ち'
-    ]},
-    { time:'⏱ 8分×2本' }
+      'ピッチに5人。キーパーは交代で',
+      '2本の合計点で勝負'
+    ]}
   ]},
-  { id:'dodge', icon:'🔥', title:'ドッジボール', subtitle:'部首ドッジ・王様ドッジ', blocks:[
-    { p:'コートはコーンで小さめ（縦16〜20m×横8〜10m）に区切る。' },
-    { h:'共通ルール' },
+  { id:'dodge', icon:'🔥', title:'ドッジボール', time:{ A:'部首 8分 → 王様 8分', B:'部首 9分 → 王様 9分' }, blocks:[
+    { sub:'共通' },
     { ul:[
-      'スタート：8人チームは**内野7人＋外野1人**、7人チームは**内野6人＋外野1人**',
-      '最初のボールは**7人チーム**から',
-      'キャッチできたらセーフ。顔面・ワンバウンド・こぼれたボールもセーフ',
-      '外野が当てたら内野に戻れる',
-      '内野が全員当てられたチームの負け'
+      '内野7人＋外野1人（7人チームは内野6人）',
+      '最初のボールは7人チームから',
+      'キャッチ・顔面・ワンバンはセーフ',
+      '外野は当てたら内野に戻れる',
+      '内野が全員当たったら負け'
     ]},
-    { sub:'ラウンド1：部首ドッジ🀄' },
+    { sub:'部首ドッジ 🀄' },
     { ul:[
-      '始める前に、内野の人は全員**封筒を1つずつ**持つ（ポケットに入れておく）',
-      '封筒の中身は、相手チームのお題のパーツか、ハズレ',
-      '当てられたら、自分の封筒を**相手チームの外野**に渡す',
-      'もらった封筒を開けて、外野が床に並べて漢字を組み立てる',
-      'お題を先に完成させて、**チーム全員で叫んだら勝ち**',
-      '内野が全員当てられても負け',
-      '時間切れのときは、正しいパーツが多いチームの勝ち',
-      'このラウンドだけ、7人チームは**全員内野**でスタート（両チームとも封筒が7つずつになる）'
+      '内野は全員、封筒を1つ持つ',
+      '当てられたら封筒を相手の外野へ',
+      '外野は中身を並べて漢字を作る',
+      '先に完成 → 全員で叫んだら勝ち',
+      '時間切れは、正しいパーツが多い方の勝ち',
+      '7人チームはこのラウンドだけ全員内野'
     ]},
-    { radicalTable:true },
-    { sub:'ラウンド2：王様ドッジ👑' },
+    { odai:true },
+    { sub:'王様ドッジ 👑' },
     { ul:[
-      '各チームで王様を決めて、名前を紙に書いて**裏返しで**コートの横に置いておく',
-      '王様は内野にいないとダメ',
-      '王様は当てられたら自分で「**王様でした！**」と名乗り出る。紙をめくって確認したら、そのチームの負け',
-      '王様が当てられる前に内野が全員当てられても負け',
-      '時間切れのときは、内野の人数が多いチームの勝ち'
-    ]},
-    { time:'⏱ プランA：部首8分→王様8分 ／ プランB：部首9分→王様9分' }
+      '王様を1人決め、名前を書いた紙を裏返して置く',
+      '王様は内野にいること',
+      '王様が当たったら「王様でした！」→ 負け',
+      '時間切れは、内野が多い方の勝ち'
+    ]}
   ]},
-  { id:'relay', icon:'🏃', title:'障害物リレー', subtitle:'決勝コース・第1戦コース', blocks:[
-    { p:'2チームが横に並んで**同時にスタート**。' },
-    { h:'🎲 チンチロのルール' },
-    { p:'サイコロ2個を振って、**出た目の合計の回数**だけ次の人がぐるぐるバット。**ゾロ目なら免除🎉**' },
-    { link:{ href:'#tools', text:'🎲 サイコロを忘れたらツールページで振れます' } },
-    { sub:'決勝コース', tag:'プランAの本番・プランBの決勝' },
+  { id:'relay', icon:'🏃', title:'障害物リレー', blocks:[
+    { ul:[
+      '2チーム同時スタート',
+      '8人で走る（7人チームは1人が2回）'
+    ]},
+    { sub:'決勝コース' },
     { ol:[
-      '3人四脚（3人）：コートの半分を走る',
-      'ボトルフリップ（1人）：水を1/3入れたペットボトルが立つまで挑戦（1分たったらクリア扱い）',
-      'チンチロ（1人）',
-      'ぐるぐるバット（1人）：回ったら次の2人のところまで走る',
-      'おんぶダッシュ（2人）：おんぶしてゴールへ'
+      ['3人四脚（3人）',      'コートの半分を走る'],
+      ['ボトルフリップ（1人）', '立つまで挑戦。1分でクリア扱い'],
+      ['チンチロ（1人）',      'サイコロ2個の合計回数、次の人が回る。ゾロ目は免除'],
+      ['ぐるぐるバット（1人）', '回ったら次の2人まで走る'],
+      ['おんぶダッシュ（2人）', 'おんぶしてゴールへ']
     ]},
-    { p:'合計8人（7人チームは誰か1人が2回出る）' },
-    { sub:'第1戦コース', tag:'プランBのみ' },
+    { sub:'第1戦コース', plans:['B'] },
     { ol:[
-      '3人四脚（3人）：コートの半分を走る',
-      '新聞紙ダッシュ（1人）：新聞紙を胸に当てて、手を離して走る。落ちたらその場からやり直し',
-      '風船はさみジャンプ（1人）：両ひざに風船を挟んでジャンプで進む。落としたらその場からやり直し',
-      '風船バット（1人）：バットで風船を打ち上げながら進む。床に落ちたらその場からやり直し',
-      'タオル運び（2人）：2人でタオルの両はしを持ち、ペットボトルをのせて運ぶ。落としたらやり直し'
-    ]},
-    { p:'合計8人（7人チームは誰か1人が2回出る）' },
-    { sub:'風船がダメだった場合' },
+      ['3人四脚（3人）',          'コートの半分を走る'],
+      ['新聞紙ダッシュ（1人）',    '胸に当てて手を離して走る'],
+      ['風船はさみジャンプ（1人）', '両ひざに風船を挟んで進む'],
+      ['風船バット（1人）',        '風船を打ち上げながら進む'],
+      ['タオル運び（2人）',        'ペットボトルをタオルにのせて運ぶ']
+    ], plans:['B'] },
     { ul:[
-      '第1戦の3を「**スプーンリレー**（お玉にみかんをのせて運ぶ）」に変える',
-      '第1戦の4を「**紙コップタワー**（紙コップ6個で3段のピラミッドを作る）」に変える'
-    ]},
-    { warn:{ title:'⚠️ 安全のために', items:[
-      'ぐるぐるバットのあとは周りを広く空けて、横に1人つく',
+      '落としたら、その場からやり直し',
+      '風船がダメなら ③→スプーンリレー、④→紙コップタワー'
+    ], plans:['B'] },
+    { warn:[
+      'ぐるぐるバットの後は周りを空けて、横に1人つく',
       'おんぶは体格が近い人どうしで'
-    ]}}
+    ]}
   ]},
   { id:'closing', icon:'🏆', title:'閉会式', blocks:[
     { ul:[
-      '合計点で**優勝チーム**を発表（60点満点）',
-      '全員の投票で**MVP**を1人選ぶ'
-    ]},
-    { link:{ href:'#score', text:'🏆 得点ページを見る' } }
+      '合計点で優勝チームを発表',
+      'みんなの投票でMVPを1人選ぶ'
+    ]}
   ]}
 ];
 
@@ -581,34 +512,31 @@ const RULES = [
 const CHECKLIST = [
   { group:'全体', items:[
     'ビブス（赤・白）',
-    'バスケボール・フットサルボール・ドッジボール（施設で借りられるか確認）',
-    'コーン・目印（ペットボトルでも代用できる）'
+    'ボール：バスケ・フットサル・ドッジ',
+    'コーン・目印'
   ]},
   { group:'ドッジ', items:[
-    '部首カード14枚（パーツ8枚＋ハズレ6枚）＋封筒14枚',
+    '部首カード14枚＋封筒14枚',
     '王様を書く紙2枚＋ペン'
   ]},
-  { group:'障害物（2チーム分）', items:[
-    '3人四脚用の紐・てぬぐい×4本',
-    'ペットボトル（500ml）×4本（ボトルフリップ用2本＋タオル運び用2本）',
-    'サイコロ×4個＋お椀×2つ',
-    'プラスチックバット×2本',
-    '風船×4個＋予備（プランB）',
-    '新聞紙2枚＋予備、タオル2枚（プランB）',
-    '予備用：お玉/スプーン2本、みかん2個、紙コップ12個'
+  { group:'障害物', items:[
+    '3人四脚の紐×4',
+    'ペットボトル500ml×4',
+    'サイコロ×4＋お椀×2',
+    'プラスチックバット×2',
+    '風船×4＋予備（B）',
+    '新聞紙2＋予備、タオル2（B）',
+    '予備：お玉2・みかん2・紙コップ12'
   ]}
 ];
 
 // ----- タイマーのボタン（分） -----
 const TIMER_PRESETS = [7, 8, 9, 10];
 
-// ----- 全員のスマホで得点を共有する設定（任意） -----
-// Firebase Realtime Database の URL を入れると、幹事の入力が全員の得点ページにすぐ反映されます。
-// 空のままなら、得点はこの端末（幹事のスマホ）にだけ保存されます。
-// 例: 'https://mko-taiikusai-default-rtdb.asia-southeast1.firebasedatabase.app'
+// ----- 幹事の入力（プラン・得点）を全員に届ける設定 -----
+// ntfy.sh（無料・登録不要）を使っています。topic を '' にすると共有しません（この端末だけに保存）
 const SHARE = {
-  dbUrl: '',
-  path: 'mko2026'
+  topic: 'mko2026-1bf22d443c98'
 };
 
 /* =====================================================================
@@ -618,120 +546,93 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmt(s) {
-  let h = esc(s);
-  h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  h = h.replace(/🔴赤(チーム)?/g, m => `<span class="tm red">${m}</span>`);
-  h = h.replace(/⚪白(チーム)?/g, m => `<span class="tm white">${m}</span>`);
-  return h;
+  return esc(s)
+    .replace(/🔴赤(チーム)?/g, m => `<span class="tm-red">${m}</span>`)
+    .replace(/⚪白(チーム)?/g, m => `<span class="tm-white">${m}</span>`);
 }
 const TEAM = { red:{ label:'🔴赤', name:'🔴赤チーム' }, white:{ label:'⚪白', name:'⚪白チーム' } };
 
 // ---- 保存 ----
-const LS = { score:'mko26_score', view:'mko26_viewplan', check:'mko26_check', sound:'mko26_sound' };
+const LS = { score:'mko26_state', check:'mko26_check', sound:'mko26_sound' };
 function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-
-let score = load(LS.score, { plan: DEFAULT_PLAN, results: {} });
-if (!score || typeof score !== 'object') score = { plan: DEFAULT_PLAN, results: {} };
-if (!PLANS[score.plan]) score.plan = DEFAULT_PLAN;
-score.results = score.results || {};
-let viewPlan = load(LS.view, null);   // 自分で選んだときだけ保存。未選択なら幹事のプランに合わせる
+function normState(s) {
+  s = (s && typeof s === 'object') ? s : {};
+  return { plan: PLANS[s.plan] ? s.plan : DEFAULT_PLAN, results: (s.results && typeof s.results === 'object') ? s.results : {}, t: Number(s.t) || 0 };
+}
+let state = normState(load(LS.score, null));
 let checks = load(LS.check, {});
-
-const currentPlan = () => (viewPlan && PLANS[viewPlan]) ? viewPlan : score.plan;
+const plan = () => state.plan;
 
 // ---- 時刻 ----
-// テスト用: URLに ?now=17:20 や ?now=2026-12-13T18:05 を付けるとその時刻として表示
+// テスト用: URLに ?now=17:20 を付けると、当日17:20として表示
 const loadedAt = Date.now();
+function at(hhmm) {
+  const [y, mo, d] = EVENT.date.split('-').map(Number);
+  const [h, m] = hhmm.split(':').map(Number);
+  return new Date(y, mo - 1, d, h, m);
+}
 const debugNow = (() => {
   const q = new URLSearchParams(location.search).get('now');
   if (!q) return null;
   if (/^\d{1,2}:\d{2}$/.test(q)) return at(q);
   const d = new Date(q); return isNaN(d) ? null : d;
 })();
-function at(hhmm) {
-  const [y, mo, d] = EVENT.date.split('-').map(Number);
-  const [h, m] = hhmm.split(':').map(Number);
-  return new Date(y, mo - 1, d, h, m);
-}
 function now() { return debugNow ? new Date(debugNow.getTime() + (Date.now() - loadedAt)) : new Date(); }
-function findNow(plan, t = now()) {
-  const sch = PLANS[plan].schedule;
-  const i = sch.findIndex(it => t >= at(it.start) && t < at(it.end));
-  return i;
-}
 
 // ---- ルーター ----
-const PAGES = ['home', 'program', 'rules', 'score', 'tools', 'staff'];
+const PAGES = ['home', 'program', 'rules', 'score', 'timer', 'staff'];
 function route() {
-  const raw = decodeURIComponent(location.hash.slice(1));
-  const [p0, sub] = raw.split('/');
+  const [p0, sub] = decodeURIComponent(location.hash.slice(1)).split('/');
   const p = PAGES.includes(p0) ? p0 : 'home';
   $$('.page').forEach(s => s.classList.toggle('on', s.id === 'page-' + p));
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   if (p === 'rules' && sub) {
     const el = document.getElementById('rule-' + sub);
-    if (el) { el.open = true; requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }
+    if (el) { openOnly(el); requestAnimationFrame(() => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('#hdr').offsetHeight - 16)); return; }
   }
   window.scrollTo(0, 0);
 }
 function setHeaderH() { document.documentElement.style.setProperty('--hh', $('#hdr').offsetHeight + 'px'); }
 
 // ---- ① ホーム ----
-function renderHomeStatic() {
-  $('#homeTitle').textContent = EVENT.title;
-  $('#infoCard').innerHTML = `
-    <div class="r"><div class="k">日時</div><div class="v">${esc(EVENT.dateLabel)}<br>${esc(EVENT.start)}〜${esc(EVENT.end)}<small>集合 ${esc(EVENT.meet)}</small></div></div>
-    <div class="r"><div class="k">場所</div><div class="v">${esc(EVENT.place)}<small>${esc(EVENT.access)}</small></div></div>
-    <a class="btn" href="${esc(EVENT.mapUrl)}" target="_blank" rel="noopener">📍 Googleマップで開く</a>`;
-  $('#oathHome').innerHTML = `<div class="head">${esc(EVENT.oath[0])}</div>` +
-    EVENT.oath.slice(1).map(l => `<p>${esc(l)}</p>`).join('') +
-    `<div class="sign">${esc(EVENT.oathSign)}</div>`;
-  $('#footInfo').textContent = `MKO体育祭 2026 ・ ${EVENT.dateLabel} ${EVENT.start}〜${EVENT.end}`;
-}
+function planLabel() { const p = PLANS[plan()]; return `${esc(p.name)}<small>${esc(p.sub)}</small>`; }
 function dur(ms) {
-  const totalMin = Math.max(0, Math.ceil(ms / 60000));
-  const d = Math.floor(totalMin / 1440), h = Math.floor(totalMin % 1440 / 60), m = totalMin % 60;
-  let s = '';
-  if (d) s += `${d}<small>日</small>`;
-  if (d || h) s += `${h}<small>時間</small>`;
-  s += `${m}<small>分</small>`;
-  return s;
+  const total = Math.max(0, Math.ceil(ms / 60000));
+  const d = Math.floor(total / 1440), h = Math.floor(total % 1440 / 60), m = total % 60;
+  return (d ? `${d}<small>日</small>` : '') + (d || h ? `${h}<small>時間</small>` : '') + `${m}<small>分</small>`;
 }
-function renderHomeNow() {
-  const t = now(), plan = currentPlan(), sch = PLANS[plan].schedule;
+function renderHome() {
+  $('#homeTitle').textContent = EVENT.title;
+  $('#homeDate').innerHTML = `${esc(EVENT.dateLabel)} ${esc(EVENT.start)}〜${esc(EVENT.end)}<span>集合 ${esc(EVENT.meet)}</span>`;
+  $('#placeCard').innerHTML = `
+    <div class="k">場所</div>
+    <div class="v">${esc(EVENT.place)}</div>
+    <div class="s">${esc(EVENT.access)}</div>
+    <a class="btn" href="${esc(EVENT.mapUrl)}" target="_blank" rel="noopener">📍 地図を開く</a>`;
+  const t = now(), sch = PLANS[plan()].schedule;
   const first = at(sch[0].start), start = at(EVENT.start), end = at(EVENT.end);
   let html = '';
   if (t < first) {
-    html = `<div class="card countdown">
-      <div class="lbl">開始まで あと</div>
-      <div class="big">${dur(start - t)}</div>
-      <div class="muted" style="font-weight:700">${esc(EVENT.dateLabel)} ${esc(EVENT.start)}スタート（集合 ${esc(EVENT.meet)}）</div>
-    </div>`;
+    html = `<div class="card countdown"><div class="lbl">開始まで</div><div class="big">${dur(start - t)}</div></div>`;
   } else if (t >= end) {
-    html = `<div class="card countdown">
-      <div class="big" style="font-size:clamp(28px,9vw,44px)">おつかれさまでした！🎉</div>
-      <div class="muted" style="font-weight:700">ケガなく楽しめましたか？ ご飯を楽しもう！</div>
-      <a class="btn" href="#score">🏆 結果を見る</a>
-    </div>`;
+    html = `<div class="card countdown"><div class="big" style="font-size:clamp(26px,8vw,38px)">おつかれさまでした！🎉</div><a class="btn" href="#score">🏆 結果を見る</a></div>`;
   } else {
-    const i = findNow(plan, t);
+    const i = sch.findIndex(it => t >= at(it.start) && t < at(it.end));
     if (i >= 0) {
-      const it = sch[i], nx = sch[i + 1];
-      const s = at(it.start), e = at(it.end);
+      const it = sch[i], nx = sch[i + 1], s = at(it.start), e = at(it.end);
       const pct = Math.min(100, Math.max(0, (t - s) / (e - s) * 100));
       html = `<div class="card nowcard">
-        <span class="badge-now">NOW</span>
+        <span class="badge now">NOW</span>
         <div class="nowtitle">${esc(it.title)}</div>
         <div class="nowtime">${esc(it.start)}〜${esc(it.end)}</div>
-        ${it.note ? `<div class="nownote">${esc(it.note)}</div>` : ''}
         <div class="prog"><i style="width:${pct}%"></i></div>
-        <div class="remain"><span>${esc(PLANS[plan].name)}（${esc(PLANS[plan].sub)}）</span><span>のこり <b>${Math.max(1, Math.ceil((e - t) / 60000))}</b> 分</span></div>
-        ${it.rule ? `<a class="btn" href="#rules/${it.rule}">📖 ルールを見る</a>` : ''}
+        <div class="remain">のこり<b>${Math.max(1, Math.ceil((e - t) / 60000))}</b>分</div>
+        ${it.rule ? `<a class="btn" href="#rules/${it.rule}">ルールを見る</a>` : ''}
       </div>`;
-      if (nx) html += `<a class="card nextcard" href="#program" style="text-decoration:none;color:inherit">
-        <span class="badge-next">NEXT</span>
-        <div><div class="nexttitle">${esc(nx.title)}</div><div class="nexttime">${esc(nx.start)}〜${esc(nx.end)}${nx.note ? '・' + esc(nx.note) : ''}</div></div>
+      if (nx) html += `<a class="card nextcard" href="#program">
+        <span class="badge next">NEXT</span>
+        <div><div class="nexttitle">${esc(nx.title)}</div><div class="nexttime">${esc(nx.start)}〜</div></div>
       </a>`;
     }
   }
@@ -739,245 +640,169 @@ function renderHomeNow() {
 }
 
 // ---- ② プログラム ----
-function planSegHTML(sel) {
-  return Object.entries(PLANS).map(([k, p]) =>
-    `<button class="${k === sel ? 'on' : ''}" data-plan="${k}"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`).join('');
-}
 function renderProgram() {
-  const plan = currentPlan();
-  $('#planSeg').innerHTML = planSegHTML(plan);
+  $('#progPlan').innerHTML = planLabel();
   const t = now();
-  $('#sched').innerHTML = PLANS[plan].schedule.map((it, i) => {
+  $('#sched').innerHTML = PLANS[plan()].schedule.map(it => {
     const s = at(it.start), e = at(it.end);
     const st = (t >= s && t < e) ? 'now' : (t >= e ? 'past' : '');
     const tag = it.rule ? 'a' : 'div';
-    const href = it.rule ? ` href="#rules/${it.rule}"` : '';
-    return `<${tag} class="srow ${it.type} ${st}"${href}>
-      <div><div class="tm1">${esc(it.start)}</div><div class="tm2">〜${esc(it.end)}</div></div>
-      <div><div class="tt">${esc(it.title)}</div>${it.note ? `<div class="nt">${esc(it.note)}</div>` : ''}</div>
-      <div class="go">${it.rule ? 'ルール ›' : ''}</div>
+    return `<${tag} class="srow ${it.type} ${st}"${it.rule ? ` href="#rules/${it.rule}"` : ''}>
+      <div class="tm">${esc(it.start)}</div>
+      <div><div class="tt">${esc(it.title)}</div>${it.note && it.type !== 'break' ? `<div class="nt">${esc(it.note)}</div>` : ''}</div>
+      <div class="go">${it.rule ? '›' : ''}</div>
     </${tag}>`;
   }).join('');
 }
 
 // ---- ③ ルール ----
-function radicalTable(full) {
-  const head = full
-    ? '<tr><th>チーム</th><th>お題</th><th>パーツ（4枚）</th></tr>'
-    : '<tr><th>チーム</th><th>お題</th><th>パーツ（4枚）</th></tr>';
-  return `<table class="tbl">${head}${RADICAL.map(r => `<tr>
-      <td>${fmt(TEAM[r.team].label)}</td>
-      <td class="kanji">${esc(r.odai)}</td>
-      <td><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></td></tr>`).join('')}</table>`;
-}
+const forPlan = x => !x.plans || x.plans.includes(plan());
 function renderBlock(b) {
-  if (b.h) return `<h4>${fmt(b.h)}</h4>`;
-  if (b.sub) return `<h5>${fmt(b.sub)}${b.tag ? `<span class="tag">${esc(b.tag)}</span>` : ''}</h5>`;
-  if (b.p) return `<p>${fmt(b.p)}</p>`;
+  if (!forPlan(b)) return '';
+  if (b.sub) return `<h5>${fmt(b.sub)}</h5>`;
   if (b.ul) return `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
-  if (b.ol) return `<ol>${b.ol.map(x => {
-    const k = x.indexOf('：');
-    return `<li>${k > 0 ? `<b>${fmt(x.slice(0, k))}</b>：${fmt(x.slice(k + 1))}` : `<b>${fmt(x)}</b>`}</li>`;
-  }).join('')}</ol>`;
-  if (b.quote) return `<div class="quote">${b.quote.map(l => esc(l)).join('<br>')}</div>`;
-  if (b.time) return `<div class="time">${fmt(b.time)}</div>`;
-  if (b.warn) return `<div class="warn"><b>${fmt(b.warn.title)}</b><ul>${b.warn.items.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>`;
-  if (b.radicalTable) return radicalTable(false);
-  if (b.link) return `<a class="btn ghost" href="${esc(b.link.href)}">${esc(b.link.text)}</a>`;
+  if (b.ol) return `<ol>${b.ol.map(([n, d]) => `<li><div><b>${fmt(n)}</b>${d ? `<small>${fmt(d)}</small>` : ''}</div></li>`).join('')}</ol>`;
+  if (b.warn) return `<div class="warn"><b>⚠️ 安全のために</b><ul>${b.warn.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>`;
+  if (b.odai) return `<div class="odai">${RADICAL.map(r => `<div class="o">
+      <div><div style="font-size:13px">${fmt(TEAM[r.team].label)}</div><div class="kanji">${esc(r.odai)}</div></div>
+      <div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div>`).join('')}</div>`;
   return '';
 }
+let rulesPlan = null;
 function renderRules() {
-  $('#rulesList').innerHTML = RULES.map(r => `
-    <details class="rule" id="rule-${r.id}">
-      <summary>
-        <span class="ic">${r.icon}</span>
-        <span class="tt">${esc(r.title)}${r.tag ? `<span class="tag">${esc(r.tag)}</span>` : ''}${r.subtitle ? `<span class="sub">${esc(r.subtitle)}</span>` : ''}</span>
-        <span class="chev">▼</span>
-      </summary>
-      <div class="rbody">${r.blocks.map(renderBlock).join('')}</div>
+  rulesPlan = plan();
+  const openIds = $$('details.rule[open]').map(d => d.id);
+  $('#rulesList').innerHTML = RULES.filter(forPlan).map(r => `
+    <details class="rule" id="rule-${r.id}" ${openIds.includes('rule-' + r.id) ? 'open' : ''}>
+      <summary><span class="ic">${r.icon}</span><span class="tt">${esc(r.title)}</span><span class="chev">▼</span></summary>
+      <div class="rbody">
+        ${r.time && r.time[plan()] ? `<div class="time">⏱ ${esc(r.time[plan()])}</div>` : ''}
+        ${r.blocks.map(renderBlock).join('')}
+      </div>
     </details>`).join('');
 }
+function openOnly(el) { $$('details.rule').forEach(d => { if (d !== el) d.open = false; }); el.open = true; }
 
 // ---- ④ 得点 ----
-function totals(plan = score.plan) {
-  const items = SCORE_ITEMS[plan];
+function totals() {
+  const items = SCORE_ITEMS[plan()];
   let red = 0, white = 0, left = 0, max = 0;
   for (const it of items) {
     max += it.pts;
-    const w = score.results[it.id];
+    const w = state.results[it.id];
     if (w === 'red') red += it.pts; else if (w === 'white') white += it.pts; else left += it.pts;
   }
   return { red, white, left, max, items };
 }
 function verdictHTML(t) {
-  if (t.left === 0) {
-    if (t.red === t.white) return `<div class="verdict big">🤝 引き分け！</div>`;
-    const w = t.red > t.white ? 'red' : 'white';
-    return `<div class="verdict big">🏆 優勝は ${fmt(TEAM[w].name)}！</div>`;
-  }
-  const diff = Math.abs(t.red - t.white);
-  if (diff > t.left) return `<div class="verdict">🎉 ${fmt(TEAM[t.red > t.white ? 'red' : 'white'].name)}の優勝が決定！</div>`;
-  if (t.red === 0 && t.white === 0) return `<div class="verdict">まだ競技の結果はありません。がんばれ！</div>`;
-  if (diff === 0) return `<div class="verdict">🔥 同点！ のこり ${t.left}点で決まる！</div>`;
-  return `<div class="verdict">${fmt(TEAM[t.red > t.white ? 'red' : 'white'].name)}が ${diff}点リード！ のこり ${t.left}点</div>`;
+  const lead = t.red > t.white ? 'red' : 'white', diff = Math.abs(t.red - t.white);
+  if (t.left === 0) return diff === 0 ? `<div class="verdict big">🤝 引き分け！</div>` : `<div class="verdict big">🏆 ${fmt(TEAM[lead].name)} 優勝！</div>`;
+  if (diff > t.left) return `<div class="verdict">🎉 ${fmt(TEAM[lead].name)}の優勝が決定！</div>`;
+  if (t.red + t.white === 0) return `<div class="verdict muted">のこり ${t.left}点</div>`;
+  if (diff === 0) return `<div class="verdict">同点！ のこり ${t.left}点</div>`;
+  return `<div class="verdict">${fmt(TEAM[lead].label)}が ${diff}点リード ・ のこり ${t.left}点</div>`;
 }
 function renderScore() {
   const t = totals();
-  $('#scorePlanLbl').textContent = `${PLANS[score.plan].name}（${PLANS[score.plan].sub}）で計算中・${t.max}点満点`;
   $('#scoreBoard').innerHTML = `
     <div class="board">
       <div class="side red ${t.red > t.white ? 'lead' : ''}"><div class="nm">🔴 赤チーム</div><div class="pts">${t.red}<small>点</small></div></div>
-      <div class="vs">VS</div>
       <div class="side white ${t.white > t.red ? 'lead' : ''}"><div class="nm">⚪ 白チーム</div><div class="pts">${t.white}<small>点</small></div></div>
     </div>
-    <div class="sbar"><i class="r" style="width:${t.red / t.max * 100}%"></i><i style="flex:1"></i><i class="w" style="width:${t.white / t.max * 100}%"></i></div>
-    <div class="smeta"><span>赤 ${t.red}</span><span>のこり ${t.left}点</span><span>白 ${t.white}</span></div>
     ${verdictHTML(t)}`;
-  $('#scoreTable').innerHTML = `<div style="font-weight:800;margin-bottom:4px">競技ごとの得点</div>` + t.items.map(it => {
-    const w = score.results[it.id];
-    const res = w ? `<span class="res ${w}">${TEAM[w].label} +${it.pts}</span>` : `<span class="res none">—</span>`;
-    return `<div class="sitem"><span class="n">${esc(it.name)}</span><span class="p">${it.pts}点</span>${res}</div>`;
+  $('#scoreTable').innerHTML = t.items.map(it => {
+    const w = state.results[it.id];
+    return `<div class="sitem"><span class="n">${esc(it.name)}</span><span class="p">${it.pts}点</span>
+      ${w ? `<span class="res ${w}">${TEAM[w].label}</span>` : `<span class="res none">—</span>`}</div>`;
   }).join('');
 }
 
 // ---- ⑤ 幹事 ----
 function renderStaff() {
-  const plan = score.plan;
-  $('#staffPlanSeg').innerHTML = planSegHTML(plan);
-  $('#staffEntries').innerHTML = SCORE_ITEMS[plan].map(it => {
-    const w = score.results[it.id];
+  $('#staffPlanSeg').innerHTML = Object.entries(PLANS).map(([k, p]) =>
+    `<button class="${k === plan() ? 'on' : ''}" data-plan="${k}"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`).join('');
+  $('#staffEntries').innerHTML = SCORE_ITEMS[plan()].map(it => {
+    const w = state.results[it.id];
     return `<div class="entry">
       <div class="h"><b>${esc(it.name)}</b><span>${it.pts}点</span></div>
       <div class="win2">
-        <button class="wr ${w === 'red' ? 'on' : ''}" data-id="${it.id}" data-team="red">🔴赤の勝ち</button>
-        <button class="ww ${w === 'white' ? 'on' : ''}" data-id="${it.id}" data-team="white">⚪白の勝ち</button>
+        <button class="wr ${w === 'red' ? 'on' : ''}" data-id="${it.id}" data-team="red">🔴 赤の勝ち</button>
+        <button class="ww ${w === 'white' ? 'on' : ''}" data-id="${it.id}" data-team="white">⚪ 白の勝ち</button>
       </div></div>`;
   }).join('');
-  const t = totals();
-  $('#staffTotal').innerHTML = `<div class="progline" style="justify-content:center;gap:16px;font-size:18px">
-    <span class="tm red">🔴赤 ${t.red}点</span><span class="muted">−</span><span class="tm white">⚪白 ${t.white}点</span></div>`;
 }
 function renderChecklist() {
   const all = CHECKLIST.flatMap((g, gi) => g.items.map((_, ii) => `${gi}-${ii}`));
   const done = all.filter(k => checks[k]).length;
-  $('#checkCard').innerHTML = `<div class="progline"><span>${done} / ${all.length}</span><div class="prog"><i style="width:${done / all.length * 100}%"></i></div>${done === all.length ? '<span>🎉</span>' : ''}</div>` +
-    CHECKLIST.map((g, gi) => `<h4 style="color:var(--y);margin:18px 0 2px;font-size:15px">${esc(g.group)}</h4>` +
-      g.items.map((x, ii) => {
-        const k = `${gi}-${ii}`;
-        return `<label class="chk"><input type="checkbox" data-k="${k}" ${checks[k] ? 'checked' : ''}><span>${esc(x)}</span></label>`;
-      }).join('')).join('');
+  $('#checkCard').innerHTML = `<div class="progline"><span>${done} / ${all.length}</span><div class="prog"><i style="width:${done / all.length * 100}%"></i></div></div>` +
+    CHECKLIST.map((g, gi) => `<div class="cgroup">${esc(g.group)}</div>` + g.items.map((x, ii) => {
+      const k = `${gi}-${ii}`;
+      return `<label class="chk"><input type="checkbox" data-k="${k}" ${checks[k] ? 'checked' : ''}><span>${esc(x)}</span></label>`;
+    }).join('')).join('');
 }
 function renderRadicalStaff() {
-  $('#radicalStaff').innerHTML = `<p class="muted" style="margin:0 0 6px;font-size:14px">封筒1つにカード1枚。お題1つにつき封筒7つ（パーツ4＋ハズレ3）。</p>` +
-    `<div class="envelope">` + RADICAL.map(r => `
+  $('#radicalStaff').innerHTML = RADICAL.map(r => `
     <div class="env">
-      <div class="h">${fmt(TEAM[r.team].label)}のお題 <span class="d" style="font-size:24px;margin-left:4px">${esc(r.odai)}</span></div>
-      <div class="muted" style="font-size:13px;font-weight:800">パーツ（4枚）</div>
-      <div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
-      <div class="muted" style="font-size:13px;font-weight:800;margin-top:8px">ハズレ（3枚）</div>
-      <div class="parts hz">${r.hazure.map(p => `<span>${esc(p)}</span>`).join('')}</div>
-      <div style="margin-top:10px;font-size:14px;font-weight:700">封筒を持つのは：${fmt(r.holder)}</div>
-    </div>`).join('') + `</div>`;
+      <div class="h">${fmt(TEAM[r.team].label)}のお題 <span style="font-family:'Dela Gothic One';font-size:24px">${esc(r.odai)}</span></div>
+      <div class="lbl">パーツ</div><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
+      <div class="lbl">ハズレ</div><div class="parts hz">${r.hazure.map(p => `<span>${esc(p)}</span>`).join('')}</div>
+      <div class="lbl">封筒を持つ人</div><div style="font-weight:800">${fmt(r.holder)}</div>
+    </div>`).join('');
 }
 
-// ---- 得点の保存・共有 ----
-let syncState = SHARE.dbUrl ? 'connecting' : 'local';
+// ---- 共有（ntfy.sh） ----
+let syncState = SHARE.topic ? 'connecting' : 'local';
 function renderSync() {
-  const txt = {
-    local: '📱 得点はこの端末に保存されています（共有なし）',
-    connecting: '接続中…',
-    online: 'リアルタイム共有中（自動で更新されます）',
-    offline: '接続が切れています。電波の良いところで再読み込みしてください'
-  }[syncState];
-  for (const el of [$('#syncLbl'), $('#syncLbl2')]) {
-    el.className = 'sync ' + syncState;
-    el.innerHTML = (syncState === 'local' ? '' : '<span class="dot"></span>') + esc(txt);
-  }
+  const txt = { local:'この端末だけに保存', connecting:'接続中…', online:'自動で更新中', offline:'接続が切れています' }[syncState];
+  for (const el of [$('#syncLbl'), $('#syncLbl2')]) { el.className = 'sync ' + syncState; el.innerHTML = '<span class="dot"></span>' + esc(txt); }
 }
-function scoreChanged() { save(LS.score, score); renderScore(); renderStaff(); renderProgram(); renderHomeNow(); }
-function fbUrl(p) { return SHARE.dbUrl.replace(/\/+$/, '') + '/' + SHARE.path + (p ? '/' + p : '') + '.json'; }
-async function fbWrite(p, val) {
-  if (!SHARE.dbUrl) return;
+function renderAll() { renderHome(); renderProgram(); renderRules(); renderScore(); renderStaff(); }
+function applyState(s) {
+  state = normState(s); save(LS.score, state);
+  renderHome(); renderProgram(); renderScore(); renderStaff();
+  if (state.plan !== rulesPlan) renderRules();
+}
+async function publish() {
+  if (!SHARE.topic) return;
   try {
-    const r = await fetch(fbUrl(p), val === null ? { method: 'DELETE' } : { method: 'PUT', body: JSON.stringify(val) });
+    const r = await fetch('https://ntfy.sh/' + encodeURIComponent(SHARE.topic), { method: 'POST', body: JSON.stringify(state) });
     if (!r.ok) throw new Error(r.status);
-  } catch (e) { toast('⚠️ 送信できませんでした。電波を確認してもう一度押してください'); }
+  } catch { toast('⚠️ 送信できませんでした。もう一度押してください'); }
 }
-function setResult(id, team) {
-  const cur = score.results[id];
-  const next = cur === team ? null : team;   // 同じボタンをもう一度押すと取り消し
-  if (next) score.results[id] = next; else delete score.results[id];
-  scoreChanged();
-  fbWrite('results/' + id, next);
-  const it = SCORE_ITEMS[score.plan].find(x => x.id === id);
-  toast(next ? `${it.name}：${TEAM[next].label}の勝ち（+${it.pts}点）` : `${it.name}：取り消しました`);
-}
-function setScorePlan(p) {
-  score.plan = p; scoreChanged(); fbWrite('plan', p);
-}
-function resetScore() {
-  score.results = {}; scoreChanged(); fbWrite('results', null); toast('得点をリセットしました');
-}
-// Firebase の REST ストリーミング（ライブラリ不要）
-let remote = null;
-function setAt(obj, path, val) {
-  const keys = path.split('/').filter(Boolean);
-  if (!keys.length) return val;
-  const root = (obj && typeof obj === 'object') ? { ...obj } : {};
-  let cur = root;
-  for (let i = 0; i < keys.length - 1; i++) {
-    const k = keys[i];
-    cur[k] = (cur[k] && typeof cur[k] === 'object') ? { ...cur[k] } : {};
-    cur = cur[k];
-  }
-  const last = keys[keys.length - 1];
-  if (val === null) delete cur[last]; else cur[last] = val;
-  return root;
-}
-function applyRemote() {
-  score = {
-    plan: (remote && PLANS[remote.plan]) ? remote.plan : DEFAULT_PLAN,
-    results: (remote && remote.results) ? { ...remote.results } : {}
-  };
-  scoreChanged();
-}
+function commit(msg) { state.t = Date.now(); applyState(state); publish(); if (msg) toast(msg); }
 function startSync() {
-  if (!SHARE.dbUrl || !window.EventSource) { renderSync(); return; }
-  const es = new EventSource(fbUrl(''));
-  es.addEventListener('put', e => {
-    const { path, data } = JSON.parse(e.data);
-    remote = setAt(remote, path, data); applyRemote();
-    syncState = 'online'; renderSync();
-  });
-  es.addEventListener('patch', e => {
-    const { path, data } = JSON.parse(e.data);
-    for (const k in data) remote = setAt(remote, (path === '/' ? '' : path) + '/' + k, data[k]);
-    applyRemote();
-  });
+  renderSync();
+  if (!SHARE.topic || !window.EventSource) return;
+  const es = new EventSource('https://ntfy.sh/' + encodeURIComponent(SHARE.topic) + '/sse?since=latest');
   es.onopen = () => { syncState = 'online'; renderSync(); };
   es.onerror = () => { syncState = 'offline'; renderSync(); };
-  renderSync();
+  es.onmessage = e => {
+    try {
+      const m = JSON.parse(e.data);
+      if (m.event && m.event !== 'message') return;
+      const s = normState(JSON.parse(m.message));
+      if (s.t >= state.t) applyState(s);
+      syncState = 'online'; renderSync();
+    } catch {}
+  };
 }
 
 // ---- タイマー ----
-const timer = { total: TIMER_PRESETS[1] * 60000, left: TIMER_PRESETS[1] * 60000, endAt: 0, running: false, done: false, tick: null };
-let audioCtx = null, wakeLock = null;
-let soundOn = load(LS.sound, true);
+const timer = { total: 8 * 60000, left: 8 * 60000, endAt: 0, running: false, done: false, tick: null };
+let audioCtx = null, wakeLock = null, soundOn = load(LS.sound, true);
 function renderTimer() {
   const ms = timer.running ? Math.max(0, timer.endAt - Date.now()) : timer.left;
   const sec = Math.ceil(ms / 1000);
   const mm = String(Math.floor(sec / 60)).padStart(2, '0'), ss = String(sec % 60).padStart(2, '0');
-  const html = [...mm].map(c => `<span class="dg">${c}</span>`).join('') + '<span class="cl">:</span>' + [...ss].map(c => `<span class="dg">${c}</span>`).join('');
   const d = $('#tdisp');
-  d.innerHTML = html;
-  d.className = 'tdisp' + (timer.done ? ' endc' : (sec <= 60 && (timer.running || timer.left < timer.total)) ? ' warnc' : '');
+  d.innerHTML = [...mm].map(c => `<span class="dg">${c}</span>`).join('') + '<span class="cl">:</span>' + [...ss].map(c => `<span class="dg">${c}</span>`).join('');
+  d.className = 'tdisp' + (timer.done ? ' endc' : (sec <= 60 && timer.left < timer.total) || (timer.running && sec <= 60) ? ' warnc' : '');
   $('#tStart').textContent = timer.running ? '⏸ 一時停止' : (timer.left < timer.total && !timer.done ? '▶ 再開' : '▶ スタート');
   $('#tpre').innerHTML = TIMER_PRESETS.map(m => `<button data-min="${m}" class="${timer.total === m * 60000 ? 'on' : ''}">${m}分</button>`).join('');
-  const chip = $('#tchip');
-  const show = timer.running || timer.done;
+  const chip = $('#tchip'), show = timer.running || timer.done;
   chip.classList.toggle('hide', !show);
   chip.classList.toggle('done', timer.done);
-  chip.querySelector('span').textContent = timer.done ? 'タイムアップ' : `${Number(mm)}:${ss}`;
+  chip.querySelector('span').textContent = timer.done ? '終了' : `${Number(mm)}:${ss}`;
   if (show !== chip._shown) { chip._shown = show; setHeaderH(); }
   return ms;
 }
@@ -1003,10 +828,10 @@ async function keepAwake(on) {
 function timerLoop() {
   const ms = renderTimer();
   if (timer.running && ms <= 0) {
-    timer.running = false; timer.left = 0; timer.done = true;
+    Object.assign(timer, { running: false, left: 0, done: true });
     clearInterval(timer.tick); timer.tick = null;
     $('#flash').classList.add('on'); beep(); keepAwake(false);
-    if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
+    try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch {}
     renderTimer();
   }
 }
@@ -1029,39 +854,6 @@ function timerSet(min) {
   keepAwake(false); renderTimer();
 }
 
-// ---- サイコロ ----
-const PIPS = { 1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
-function drawDie(el, n) {
-  el.classList.toggle('one', n === 1);
-  el.innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="${PIPS[n].includes(i) ? 'p' : ''}"></i>`).join('');
-  el.setAttribute('aria-label', `${n}の目`);
-}
-function rnd6() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % 6 + 1; }
-let rolling = false;
-function rollDice() {
-  if (rolling) return;
-  rolling = true;
-  const d1 = $('#die1'), d2 = $('#die2');
-  d1.classList.add('roll'); d2.classList.add('roll');
-  $('#dres').innerHTML = `<div class="msg muted">コロコロ…</div>`;
-  let n = 0;
-  const iv = setInterval(() => {
-    drawDie(d1, rnd6()); drawDie(d2, rnd6());
-    if (++n >= 10) {
-      clearInterval(iv);
-      const a = rnd6(), b = rnd6();
-      drawDie(d1, a); drawDie(d2, b);
-      d1.classList.remove('roll'); d2.classList.remove('roll');
-      const zoro = a === b;
-      $('#dres').innerHTML = `<div class="sum">${a} ＋ ${b} ＝ ${a + b}</div>` + (zoro
-        ? `<div class="msg zoro">ゾロ目！ 免除🎉</div>`
-        : `<div class="msg">次の人は ぐるぐるバット <b style="font-size:24px">${a + b}</b> 回！</div>`);
-      if (navigator.vibrate) navigator.vibrate(zoro ? [100, 60, 100, 60, 200] : 60);
-      rolling = false;
-    }
-  }, 70);
-}
-
 // ---- トースト ----
 let toastT = null;
 function toast(msg) {
@@ -1071,18 +863,23 @@ function toast(msg) {
 
 // ---- イベント ----
 document.addEventListener('click', e => {
-  const seg = e.target.closest('#planSeg button');
-  if (seg) { viewPlan = seg.dataset.plan; save(LS.view, viewPlan); renderProgram(); renderHomeNow(); return; }
-  const sseg = e.target.closest('#staffPlanSeg button');
-  if (sseg) { if (sseg.dataset.plan !== score.plan) { setScorePlan(sseg.dataset.plan); toast(`得点を${PLANS[sseg.dataset.plan].name}で数えます`); } return; }
+  const sp = e.target.closest('#staffPlanSeg button');
+  if (sp) { if (sp.dataset.plan !== plan()) { state.plan = sp.dataset.plan; commit(`${PLANS[state.plan].name}にしました`); } return; }
   const win = e.target.closest('.win2 button');
-  if (win) { setResult(win.dataset.id, win.dataset.team); return; }
+  if (win) {
+    const id = win.dataset.id, team = win.dataset.team, it = SCORE_ITEMS[plan()].find(x => x.id === id);
+    if (state.results[id] === team) { delete state.results[id]; commit(`${it.name}：取り消し`); }
+    else { state.results[id] = team; commit(`${it.name}：${TEAM[team].label}の勝ち`); }
+    return;
+  }
   const pre = e.target.closest('#tpre button');
   if (pre) { timerSet(Number(pre.dataset.min)); return; }
+  const sum = e.target.closest('details.rule summary');
+  if (sum) { const d = sum.parentElement; if (!d.open) { e.preventDefault(); openOnly(d); } }
 });
 $('#resetAsk').addEventListener('click', () => { $('#resetBox').classList.remove('hide'); $('#resetAsk').classList.add('hide'); });
 $('#resetNo').addEventListener('click', () => { $('#resetBox').classList.add('hide'); $('#resetAsk').classList.remove('hide'); });
-$('#resetYes').addEventListener('click', () => { resetScore(); $('#resetBox').classList.add('hide'); $('#resetAsk').classList.remove('hide'); });
+$('#resetYes').addEventListener('click', () => { state.results = {}; commit('得点をリセットしました'); $('#resetBox').classList.add('hide'); $('#resetAsk').classList.remove('hide'); });
 $('#checkCard').addEventListener('change', e => {
   const k = e.target.dataset.k; if (!k) return;
   if (e.target.checked) checks[k] = true; else delete checks[k];
@@ -1093,21 +890,17 @@ $('#tReset').addEventListener('click', () => timerSet(timer.total / 60000));
 $('#tSound').checked = soundOn;
 $('#tSound').addEventListener('change', e => { soundOn = e.target.checked; save(LS.sound, soundOn); });
 $('#flash').addEventListener('click', () => { $('#flash').classList.remove('on'); timer.done = false; timer.left = timer.total; renderTimer(); });
-$('#dRoll').addEventListener('click', rollDice);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { if (timer.running) keepAwake(true); renderHomeNow(); renderProgram(); }
+  if (document.visibilityState === 'visible') { if (timer.running) keepAwake(true); renderHome(); renderProgram(); }
 });
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', setHeaderH);
-window.addEventListener('storage', e => { if (e.key === LS.score && !SHARE.dbUrl) { score = load(LS.score, score); scoreChanged(); } });
 
 // ---- 起動 ----
-renderHomeStatic(); renderRules(); renderChecklist(); renderRadicalStaff();
-renderHomeNow(); renderProgram(); renderScore(); renderStaff(); renderTimer();
-drawDie($('#die1'), 1); drawDie($('#die2'), 1);
-startSync(); renderSync();
+renderAll(); renderChecklist(); renderRadicalStaff(); renderTimer();
+startSync();
 setHeaderH(); route();
-setInterval(() => { renderHomeNow(); renderProgram(); }, 15000);
+setInterval(() => { renderHome(); renderProgram(); }, 15000);
 </script>
 </body>
 </html>
