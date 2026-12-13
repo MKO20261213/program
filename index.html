@@ -444,9 +444,9 @@ const PLANS = {
       { start:'17:08', end:'17:12', title:'準備運動',           note:'',                  type:'break', rule:null },
       { start:'17:12', end:'17:35', title:'バスケ🏀',           note:'10分×2本',          type:'game',  rule:'basket' },
       { start:'17:35', end:'17:40', title:'休憩',               note:'',                  type:'break', rule:null },
-      { start:'17:40', end:'17:46', title:'部首ドッジ①🀄',      note:'6分・スポーツ編',     type:'game',  rule:'dodge' },
+      { start:'17:40', end:'17:46', title:'部首ドッジ①🀄',      note:'6分',            type:'game',  rule:'dodge' },
       { start:'17:46', end:'17:48', title:'紙を配り直す',        note:'',                  type:'break', rule:null },
-      { start:'17:48', end:'17:54', title:'部首ドッジ②🀄',      note:'6分・ご飯編',        type:'game',  rule:'dodge' },
+      { start:'17:48', end:'17:54', title:'部首ドッジ②🀄',      note:'6分',            type:'game',  rule:'dodge' },
       { start:'17:54', end:'17:56', title:'王様を決める',        note:'',                  type:'break', rule:null },
       { start:'17:56', end:'18:02', title:'王様ドッジ👑',        note:'6分',               type:'game',  rule:'dodge' },
       { start:'18:02', end:'18:06', title:'休憩',               note:'',                  type:'break', rule:null },
@@ -483,11 +483,11 @@ const SCORE_ITEMS = {
 // odai と parts はルールページに表示。hazure と holder は幹事ページだけに表示
 // plans: ['B'] ならプランBのときだけ使う
 const RADICAL = [
-  { label:'① スポーツ編', cards:[
+  { label:'部首ドッジ①', cards:[
     { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの7人' },
     { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの7人' }
   ]},
-  { label:'② ご飯編 🍚', plans:['B'], cards:[
+  { label:'部首ドッジ②', plans:['B'], cards:[
     { team:'red',   odai:'晩飯', parts:['日','免','飠','反'], hazure:['目','友','食'], holder:'⚪白チームの7人' },
     { team:'white', odai:'料理', parts:['米','斗','王','里'], hazure:['木','十','玉'], holder:'🔴赤チームの7人' }
   ]}
