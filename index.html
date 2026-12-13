@@ -199,6 +199,18 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .env .h{font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .env .lbl{font-size:13px;color:var(--muted);font-weight:800;margin:14px 0 6px}
 
+/* ===== lock ===== */
+.lockbox{max-width:320px;margin:64px auto 0;text-align:center}
+.lockic{font-size:44px;line-height:1}
+.locktt{font-family:'Dela Gothic One',sans-serif;font-size:22px;margin:20px 0 28px}
+#lockIn{width:100%;font:inherit;font-size:28px;font-weight:800;letter-spacing:.4em;text-align:center;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;outline:none}
+#lockIn:focus{border-color:var(--y)}
+.lockerr{min-height:24px;margin-top:10px;color:#ff8a8d;font-weight:800;font-size:14px}
+.lockbox .btn{margin-top:8px}
+.lockbox .btn.ghost{margin-top:12px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
 /* ===== timer ===== */
 .tdisp{font-family:'Dela Gothic One',sans-serif;font-size:clamp(60px,20vw,140px);line-height:1.05;text-align:center;margin:36px 0;color:#fff;display:flex;justify-content:center}
 .tdisp .dg{display:inline-block;width:.82em;text-align:center}
@@ -235,7 +247,7 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
 
 <header id="hdr">
   <div class="hbar">
-    <a class="logo" href="#home">MKO体育祭 <span>2026</span></a>
+    <a class="logo" href="#home" id="logo">MKO体育祭 <span>2026</span></a>
     <a id="tchip" class="tchip hide" href="#timer">⏱ <span></span></a>
   </div>
   <nav class="tabs" id="tabs">
@@ -293,6 +305,20 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
     </div>
   </section>
 
+  <!-- 幹事ページのロック -->
+  <section class="page" id="page-lock">
+    <div class="lockbox">
+      <div class="lockic">🔒</div>
+      <div class="locktt">合言葉を入力</div>
+      <form id="lockForm" autocomplete="off">
+        <input id="lockIn" type="password" inputmode="numeric" placeholder="••••" aria-label="合言葉">
+        <div class="lockerr" id="lockErr"></div>
+        <button class="btn" type="submit">開く</button>
+      </form>
+      <a class="btn ghost" href="#home">もどる</a>
+    </div>
+  </section>
+
   <!-- ⑤ 幹事 -->
   <section class="page" id="page-staff">
     <h2 class="pt">幹事ページ</h2>
@@ -321,10 +347,12 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
 
     <h3 class="st">部首カードの中身</h3>
     <div class="card" id="radicalStaff"></div>
+
+    <button class="btn ghost" id="lockAgain" style="margin-top:40px">🔒 幹事ページを閉じる</button>
   </section>
 </main>
 
-<footer><a href="#staff">幹事用</a></footer>
+<footer></footer>
 
 <div class="flash" id="flash"><div><div class="t">タイムアップ！</div><div class="s">タップで閉じる</div></div></div>
 <div class="toast" id="toast"></div>
@@ -530,6 +558,10 @@ const CHECKLIST = [
   ]}
 ];
 
+// ----- 幹事ページの合言葉 -----
+// 幹事ページの開き方：ヘッダー左上の「2026」を3秒以内に5回タップ → 合言葉を入力
+const STAFF_PASS = '7319';
+
 // ----- タイマーのボタン（分） -----
 const TIMER_PRESETS = [7, 8, 9, 10];
 
@@ -584,7 +616,8 @@ function now() { return debugNow ? new Date(debugNow.getTime() + (Date.now() - l
 const PAGES = ['home', 'program', 'rules', 'score', 'timer', 'staff'];
 function route() {
   const [p0, sub] = decodeURIComponent(location.hash.slice(1)).split('/');
-  const p = PAGES.includes(p0) ? p0 : 'home';
+  let p = PAGES.includes(p0) ? p0 : 'home';
+  if (p === 'staff' && !staffOpen()) p = 'lock';
   $$('.page').forEach(s => s.classList.toggle('on', s.id === 'page-' + p));
   $$('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   if (p === 'rules' && sub) {
@@ -895,6 +928,26 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', setHeaderH);
+
+// ---- 幹事ページのロック ----
+const staffOpen = () => load('mko26_staff', '') === STAFF_PASS;
+let taps = [];
+$('#logo span').addEventListener('click', e => {
+  const t = Date.now();
+  taps = taps.filter(x => t - x < 3000).concat(t);
+  if (taps.length >= 5) { e.preventDefault(); taps = []; location.hash = '#staff'; }
+});
+$('#lockForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#lockIn').value.trim();
+  if (v === STAFF_PASS) { save('mko26_staff', v); $('#lockIn').value = ''; $('#lockErr').textContent = ''; route(); }
+  else {
+    $('#lockErr').textContent = '合言葉がちがいます';
+    const f = $('#lockForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    $('#lockIn').select();
+  }
+});
+$('#lockAgain').addEventListener('click', () => { save('mko26_staff', ''); location.hash = '#home'; });
 
 // ---- 起動 ----
 renderAll(); renderChecklist(); renderRadicalStaff(); renderTimer();
