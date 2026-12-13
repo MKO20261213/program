@@ -129,6 +129,7 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .warn ul li::before{background:#ff8a8d!important}
 .odai{display:grid;gap:12px;margin-top:20px}
 .odlbl{font-size:14px;font-weight:800;color:var(--y);margin:28px 0 -8px}
+.build{font-weight:700;font-size:15px;line-height:1.8}
 .rdsep{height:1px;background:var(--line);margin:32px 0}
 .odai .o{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}
 .odai .kanji{font-family:'Dela Gothic One',sans-serif;font-size:24px;min-width:64px}
@@ -499,16 +500,16 @@ const EXTRAS = {
 };
 
 // ----- 部首ドッジのお題 -----
-// odai と parts はルールページに表示。hazure と holder は幹事ページだけに表示
+// 幹事ページだけに表示。parts＝封筒に入れるカード、build＝組み立て方
 // plans: ['B'] ならプランBのときだけ使う
 const RADICAL = [
   { label:'部首ドッジ', cards:[
-    { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの内野' },
-    { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの内野' }
+    { team:'red',   odai:'運動', parts:['辶','冖','車','ノ','一','里','力'], build:'冖＋車＝軍、辶＋軍＝運／ノ＋一＋里＝重、重＋力＝動', holder:'⚪白チームの内野' },
+    { team:'white', odai:'仲間', parts:['ノ','丨','口','丨','門','口','一'], build:'ノ＋丨＝亻、口＋丨＝中、亻＋中＝仲／口＋一＝日、門＋日＝間', holder:'🔴赤チームの内野' }
   ]},
   { label:'おかわり用（部首ドッジ2回目）', cards:[
-    { team:'red',   odai:'晩飯', parts:['日','免','飠','反'], hazure:['目','友','食'], holder:'⚪白チームの内野' },
-    { team:'white', odai:'料理', parts:['米','斗','王','里'], hazure:['木','十','玉'], holder:'🔴赤チームの内野' }
+    { team:'red',   odai:'晩飯', parts:['日','ク','口','儿','飠','厂','又'], build:'ク＋口＋儿＝免、日＋免＝晩／厂＋又＝反、飠＋反＝飯', holder:'⚪白チームの内野' },
+    { team:'white', odai:'料理', parts:['丷','木','斗','一','土','日','土'], build:'丷＋木＝米、米＋斗＝料／一＋土＝王、日＋土＝里、王＋里＝理', holder:'🔴赤チームの内野' }
   ]}
 ];
 
@@ -902,11 +903,12 @@ function renderChecklist() {
 }
 function renderRadicalStaff() {
   const rounds = RADICAL.filter(forPlan);
-  $('#radicalStaff').innerHTML = `<p class="muted" style="margin:0 0 24px;font-size:14px;font-weight:700">7人チームは内野が6人なので、そのチームが持つ方はハズレを1枚抜く</p>` + rounds.map(rd => (rounds.length > 1 ? `<div class="odlbl" style="margin-top:0">${esc(rd.label)}</div>` : '') + rd.cards.map(r => `
+  $('#radicalStaff').innerHTML = rounds.map(rd => (rounds.length > 1 ? `<div class="odlbl" style="margin-top:0">${esc(rd.label)}</div>` : '') + rd.cards.map(r => `
     <div class="env">
       <div class="h">${fmt(TEAM[r.team].label)}のお題 <span style="font-family:'Dela Gothic One';font-size:24px">${esc(r.odai)}</span></div>
-      <div class="lbl">パーツ</div><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
-      <div class="lbl">ハズレ</div><div class="parts hz">${r.hazure.map(p => `<span>${esc(p)}</span>`).join('')}</div>
+      <div class="lbl">パーツ（${r.parts.length}枚）</div><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
+      ${r.hazure && r.hazure.length ? `<div class="lbl">ハズレ</div><div class="parts hz">${r.hazure.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
+      ${r.build ? `<div class="lbl">組み立て方</div><div class="build">${r.build.split('／').map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
       <div class="lbl">封筒を持つ人</div><div style="font-weight:800">${fmt(r.holder)}</div>
     </div>`).join('')).join('<div class="rdsep"></div>');
 }
