@@ -128,6 +128,8 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .warn b{color:#ff8a8d;font-size:15px}
 .warn ul li::before{background:#ff8a8d!important}
 .odai{display:grid;gap:12px;margin-top:20px}
+.odlbl{font-size:14px;font-weight:800;color:var(--y);margin:28px 0 -8px}
+.rdsep{height:1px;background:var(--line);margin:32px 0}
 .odai .o{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}
 .odai .kanji{font-family:'Dela Gothic One',sans-serif;font-size:24px;min-width:64px}
 .parts{display:flex;flex-wrap:wrap;gap:6px}
@@ -442,7 +444,11 @@ const PLANS = {
       { start:'17:08', end:'17:12', title:'準備運動',           note:'',                  type:'break', rule:null },
       { start:'17:12', end:'17:35', title:'バスケ🏀',           note:'10分×2本',          type:'game',  rule:'basket' },
       { start:'17:35', end:'17:40', title:'休憩',               note:'',                  type:'break', rule:null },
-      { start:'17:40', end:'18:02', title:'ドッジボール🔥',      note:'部首 9分 → 王様 9分', type:'game',  rule:'dodge' },
+      { start:'17:40', end:'17:46', title:'部首ドッジ①🀄',      note:'6分・スポーツ編',     type:'game',  rule:'dodge' },
+      { start:'17:46', end:'17:48', title:'紙を配り直す',        note:'',                  type:'break', rule:null },
+      { start:'17:48', end:'17:54', title:'部首ドッジ②🀄',      note:'6分・ご飯編',        type:'game',  rule:'dodge' },
+      { start:'17:54', end:'17:56', title:'王様を決める',        note:'',                  type:'break', rule:null },
+      { start:'17:56', end:'18:02', title:'王様ドッジ👑',        note:'6分',               type:'game',  rule:'dodge' },
       { start:'18:02', end:'18:06', title:'休憩',               note:'',                  type:'break', rule:null },
       { start:'18:06', end:'18:24', title:'障害物リレー 第1戦🎈', note:'第1戦コース',        type:'game',  rule:'relay' },
       { start:'18:24', end:'18:28', title:'休憩',               note:'',                  type:'break', rule:null },
@@ -465,18 +471,26 @@ const SCORE_ITEMS = {
   ],
   B: [
     { id:'basket',      name:'バスケ🏀',       pts:10 },
-    { id:'radical',     name:'部首ドッジ🀄',   pts:10 },
+    { id:'radical',     name:'部首ドッジ①🀄',  pts:5 },
+    { id:'radical2',    name:'部首ドッジ②🀄',  pts:5 },
     { id:'king',        name:'王様ドッジ👑',   pts:15 },
     { id:'relay1',      name:'障害物 第1戦🎈', pts:10 },
     { id:'relay_final', name:'障害物 決勝🏃',  pts:15 }
   ]
 };
 
-// ----- 部首ドッジのカード -----
+// ----- 部首ドッジのお題 -----
 // odai と parts はルールページに表示。hazure と holder は幹事ページだけに表示
+// plans: ['B'] ならプランBのときだけ使う
 const RADICAL = [
-  { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの7人' },
-  { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの7人' }
+  { label:'① スポーツ編', cards:[
+    { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの7人' },
+    { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの7人' }
+  ]},
+  { label:'② ご飯編 🍚', plans:['B'], cards:[
+    { team:'red',   odai:'晩飯', parts:['日','免','飠','反'], hazure:['目','友','食'], holder:'⚪白チームの7人' },
+    { team:'white', odai:'料理', parts:['米','斗','王','里'], hazure:['木','十','玉'], holder:'🔴赤チームの7人' }
+  ]}
 ];
 
 // ----- ルール -----
@@ -502,7 +516,7 @@ const RULES = [
       '2本の合計点で勝負'
     ]}
   ]},
-  { id:'dodge', icon:'🔥', title:'ドッジボール', time:{ A:'部首 8分 → 王様 8分', B:'部首 9分 → 王様 9分' }, blocks:[
+  { id:'dodge', icon:'🔥', title:'ドッジボール', time:{ A:'部首 8分 → 王様 8分', B:'部首① 6分 → 部首② 6分 → 王様 6分' }, blocks:[
     { sub:'共通' },
     { ul:[
       '内野7人＋外野1人（7人チームは内野6人）',
@@ -513,12 +527,12 @@ const RULES = [
     ]},
     { sub:'部首ドッジ 🀄' },
     { ul:[
-      '内野は全員、封筒を1つ持つ',
+      '内野は全員、封筒（2つ折りの紙でもOK）を1つ持つ',
       '当てられたら封筒を相手の外野へ',
       '外野は中身を並べて漢字を作る',
       '先に完成 → 全員で叫んだら勝ち',
       '時間切れは、正しいパーツが多い方の勝ち',
-      '7人チームはこのラウンドだけ全員内野'
+      '7人チームは部首ドッジのときだけ全員内野'
     ]},
     { odai:true },
     { sub:'王様ドッジ 👑' },
@@ -575,7 +589,8 @@ const CHECKLIST = [
     'コーン・目印'
   ]},
   { group:'ドッジ', items:[
-    '部首カード14枚＋封筒14枚',
+    '部首カード14枚（Bは①②で28枚・袋を分ける）',
+    '封筒（2つ折りの紙でもOK）',
     '王様を書く紙2枚＋ペン'
   ]},
   { group:'障害物', items:[
@@ -728,9 +743,12 @@ function renderBlock(b) {
   if (b.ul) return `<ul>${b.ul.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
   if (b.ol) return `<ol>${b.ol.map(([n, d]) => `<li><div><b>${fmt(n)}</b>${d ? `<small>${fmt(d)}</small>` : ''}</div></li>`).join('')}</ol>`;
   if (b.warn) return `<div class="warn"><b>⚠️ 安全のために</b><ul>${b.warn.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>`;
-  if (b.odai) return `<div class="odai">${RADICAL.map(r => `<div class="o">
+  if (b.odai) {
+    const rounds = RADICAL.filter(forPlan);
+    return rounds.map(rd => `${rounds.length > 1 ? `<div class="odlbl">${esc(rd.label)}</div>` : ''}<div class="odai">${rd.cards.map(r => `<div class="o">
       <div><div style="font-size:13px">${fmt(TEAM[r.team].label)}</div><div class="kanji">${esc(r.odai)}</div></div>
-      <div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div>`).join('')}</div>`;
+      <div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div></div>`).join('')}</div>`).join('');
+  }
   return '';
 }
 let rulesPlan = null;
@@ -792,6 +810,7 @@ function renderScore() {
 
 // ---- ⑤ 幹事 ----
 function renderStaff() {
+  renderRadicalStaff();
   $('#staffPlanSeg').innerHTML = Object.entries(PLANS).map(([k, p]) =>
     `<button class="${k === plan() ? 'on' : ''}" data-plan="${k}"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`).join('');
   $('#staffEntries').innerHTML = SCORE_ITEMS[plan()].map(it => {
@@ -822,13 +841,14 @@ function renderChecklist() {
     }).join('')).join('');
 }
 function renderRadicalStaff() {
-  $('#radicalStaff').innerHTML = RADICAL.map(r => `
+  const rounds = RADICAL.filter(forPlan);
+  $('#radicalStaff').innerHTML = rounds.map(rd => (rounds.length > 1 ? `<div class="odlbl" style="margin-top:0">${esc(rd.label)}</div>` : '') + rd.cards.map(r => `
     <div class="env">
       <div class="h">${fmt(TEAM[r.team].label)}のお題 <span style="font-family:'Dela Gothic One';font-size:24px">${esc(r.odai)}</span></div>
       <div class="lbl">パーツ</div><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
       <div class="lbl">ハズレ</div><div class="parts hz">${r.hazure.map(p => `<span>${esc(p)}</span>`).join('')}</div>
       <div class="lbl">封筒を持つ人</div><div style="font-weight:800">${fmt(r.holder)}</div>
-    </div>`).join('');
+    </div>`).join('')).join('<div class="rdsep"></div>');
 }
 
 // ---- 共有（ntfy.sh） ----
