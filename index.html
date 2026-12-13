@@ -134,7 +134,7 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .odai .o{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}
 .odai .kanji{font-family:'Dela Gothic One',sans-serif;font-size:24px;min-width:64px}
 .parts{display:flex;flex-wrap:wrap;gap:6px}
-.parts span{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:9px;background:rgba(255,255,255,.08);font-size:17px;font-weight:800}
+.parts span{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:0 8px;border-radius:9px;background:rgba(255,255,255,.08);font-size:17px;font-weight:800}
 .parts.hz span{background:transparent;border:1px dashed rgba(255,255,255,.25);color:var(--muted)}
 .tm-red,.tm-white{font-weight:800;border-radius:6px;padding:0 5px;white-space:nowrap}
 .tm-red{background:rgba(229,72,77,.22);color:#ff9497}
@@ -504,12 +504,12 @@ const EXTRAS = {
 // plans: ['B'] ならプランBのときだけ使う
 const RADICAL = [
   { label:'部首ドッジ', cards:[
-    { team:'red',   odai:'運動', parts:['辶','冖','車','ノ','一','里','力'], build:'冖＋車＝軍、辶＋軍＝運／ノ＋一＋里＝重、重＋力＝動', holder:'⚪白チームの内野' },
-    { team:'white', odai:'仲間', parts:['ノ','丨','口','丨','門','口','一'], build:'ノ＋丨＝亻、口＋丨＝中、亻＋中＝仲／口＋一＝日、門＋日＝間', holder:'🔴赤チームの内野' }
+    { team:'red',   odai:'運動', parts:['辶','冖','車','千','田','土','力'], build:'冖の下に車＝軍、辶＋軍＝運／千・田・土を上から積む＝重、重＋力＝動', holder:'⚪白チームの内野' },
+    { team:'white', odai:'仲間', parts:['ノ','丨','中','門の左半分','門の右半分','口','一'], build:'ノ＋丨＝亻、亻＋中＝仲／口の中に一＝日、門（左＋右）の中に日＝間', holder:'🔴赤チームの内野' }
   ]},
   { label:'おかわり用（部首ドッジ2回目）', cards:[
-    { team:'red',   odai:'晩飯', parts:['日','ク','口','儿','飠','厂','又'], build:'ク＋口＋儿＝免、日＋免＝晩／厂＋又＝反、飠＋反＝飯', holder:'⚪白チームの内野' },
-    { team:'white', odai:'料理', parts:['丷','木','斗','一','土','日','土'], build:'丷＋木＝米、米＋斗＝料／一＋土＝王、日＋土＝里、王＋里＝理', holder:'🔴赤チームの内野' }
+    { team:'red',   odai:'晩飯', parts:['口','一','ク','免の下の部分','飠','厂','又'], build:'口の中に一＝日、クの下に「免の下の部分」＝免、日＋免＝晩／厂の中に又＝反、飠＋反＝飯', holder:'⚪白チームの内野' },
+    { team:'white', odai:'料理', parts:['丷','木','斗','一','土','田','土'], build:'丷＋木＝米、米＋斗＝料／一の下に土＝王、田の下に土＝里、王＋里＝理', holder:'🔴赤チームの内野' }
   ]}
 ];
 
