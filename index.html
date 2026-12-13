@@ -170,6 +170,12 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .seg button b{display:block;font-size:18px;font-weight:800}
 .seg button small{font-size:12px;font-weight:700}
 .seg button.on{background:var(--y);color:#1d1600;border-color:var(--y)}
+.exrow{display:flex;align-items:center;gap:14px}
+.exrow + .exrow{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.exlbl{font-weight:800;font-size:16px;min-width:56px}
+.exbtns{flex:1;display:flex;gap:8px}
+.exbtns button{flex:1;border:1px solid var(--line);background:transparent;border-radius:12px;padding:11px 4px;font-weight:800;font-size:15px;color:var(--muted)}
+.exbtns button.on{background:var(--y);color:#1d1600;border-color:var(--y)}
 .memadd{display:grid;grid-template-columns:1fr auto;gap:10px}
 .memadd input{min-width:0;font:inherit;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
 .memadd input:focus{border-color:var(--y)}
@@ -352,6 +358,9 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
       <div class="sync" id="syncLbl2" style="margin-top:18px"></div>
     </div>
 
+    <h3 class="st">おかわり試合</h3>
+    <div class="card" id="staffExtras"></div>
+
     <h3 class="st">メンバー</h3>
     <div class="card">
       <form id="memForm" class="memadd" autocomplete="off">
@@ -444,11 +453,11 @@ const PLANS = {
       { start:'17:08', end:'17:12', title:'準備運動',           note:'',                  type:'break', rule:null },
       { start:'17:12', end:'17:35', title:'バスケ🏀',           note:'10分×2本',          type:'game',  rule:'basket' },
       { start:'17:35', end:'17:40', title:'休憩',               note:'',                  type:'break', rule:null },
-      { start:'17:40', end:'17:46', title:'部首ドッジ①🀄',      note:'6分',            type:'game',  rule:'dodge' },
-      { start:'17:46', end:'17:48', title:'紙を配り直す',        note:'',                  type:'break', rule:null },
-      { start:'17:48', end:'17:54', title:'部首ドッジ②🀄',      note:'6分',            type:'game',  rule:'dodge' },
-      { start:'17:54', end:'17:56', title:'王様を決める',        note:'',                  type:'break', rule:null },
-      { start:'17:56', end:'18:02', title:'王様ドッジ👑',        note:'6分',               type:'game',  rule:'dodge' },
+      { start:'17:40', end:'17:46', title:'部首ドッジ🀄',        note:'6分',               type:'game',  rule:'dodge' },
+      { start:'17:46', end:'17:48', title:'王様を決める',        note:'',                  type:'break', rule:null },
+      { start:'17:48', end:'17:54', title:'王様ドッジ👑',        note:'6分',               type:'game',  rule:'dodge' },
+      { start:'17:54', end:'17:56', title:'準備',               note:'',                  type:'break', rule:null },
+      { start:'17:56', end:'18:02', extra:'dodge',              note:'6分',               type:'game',  rule:'dodge' },
       { start:'18:02', end:'18:06', title:'休憩',               note:'',                  type:'break', rule:null },
       { start:'18:06', end:'18:24', title:'障害物リレー 第1戦🎈', note:'第1戦コース',        type:'game',  rule:'relay' },
       { start:'18:24', end:'18:28', title:'休憩',               note:'',                  type:'break', rule:null },
@@ -459,37 +468,49 @@ const PLANS = {
   }
 };
 
-// ----- 得点（合計60点） -----
+// ----- 得点 -----
 // id は変えないでください（入力した結果とひもづいています）
 const SCORE_ITEMS = {
   A: [
     { id:'basket',      name:'バスケ🏀',       pts:10 },
     { id:'football',    name:'フットボール⚽', pts:10 },
     { id:'radical',     name:'部首ドッジ🀄',   pts:10 },
-    { id:'king',        name:'王様ドッジ👑',   pts:15 },
+    { id:'king',        name:'王様ドッジ👑',   pts:10 },
     { id:'relay_final', name:'障害物リレー🏃', pts:15 }
   ],
   B: [
     { id:'basket',      name:'バスケ🏀',       pts:10 },
-    { id:'radical',     name:'部首ドッジ①🀄',  pts:5 },
-    { id:'radical2',    name:'部首ドッジ②🀄',  pts:5 },
-    { id:'king',        name:'王様ドッジ👑',   pts:15 },
+    { id:'radical',     name:'部首ドッジ🀄',   pts:10 },
+    { id:'king',        name:'王様ドッジ👑',   pts:10 },
     { id:'relay1',      name:'障害物 第1戦🎈', pts:10 },
     { id:'relay_final', name:'障害物 決勝🏃',  pts:15 }
   ]
+};
+
+// ----- 時間が余ったときの「おかわり」試合 -----
+// 幹事ページでどれをやるか選ぶと、プログラムと得点に出ます
+// after: どの競技のあとに出すか（RULES の id）  pts: 点数
+const EXTRAS = {
+  dodge: { label:'ドッジ', after:'dodge', options:[
+    { id:'radical', title:'おかわり 部首ドッジ🀄', short:'部首', pts:10 },
+    { id:'king',    title:'おかわり 王様ドッジ👑', short:'王様', pts:10 }
+  ]},
+  relay: { label:'リレー', after:'relay', options:[
+    { id:'relay',   title:'おかわり リレー🏃',     short:'する', pts:5 }
+  ]}
 };
 
 // ----- 部首ドッジのお題 -----
 // odai と parts はルールページに表示。hazure と holder は幹事ページだけに表示
 // plans: ['B'] ならプランBのときだけ使う
 const RADICAL = [
-  { label:'部首ドッジ①', cards:[
-    { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの7人' },
-    { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの7人' }
+  { label:'部首ドッジ', cards:[
+    { team:'red',   odai:'運動', parts:['辶','軍','重','力'], hazure:['刀','車','里'], holder:'⚪白チームの内野' },
+    { team:'white', odai:'仲間', parts:['亻','中','門','日'], hazure:['申','月','人'], holder:'🔴赤チームの内野' }
   ]},
-  { label:'部首ドッジ②', plans:['B'], cards:[
-    { team:'red',   odai:'晩飯', parts:['日','免','飠','反'], hazure:['目','友','食'], holder:'⚪白チームの7人' },
-    { team:'white', odai:'料理', parts:['米','斗','王','里'], hazure:['木','十','玉'], holder:'🔴赤チームの7人' }
+  { label:'おかわり用（部首ドッジ2回目）', cards:[
+    { team:'red',   odai:'晩飯', parts:['日','免','飠','反'], hazure:['目','友','食'], holder:'⚪白チームの内野' },
+    { team:'white', odai:'料理', parts:['米','斗','王','里'], hazure:['木','十','玉'], holder:'🔴赤チームの内野' }
   ]}
 ];
 
@@ -516,10 +537,10 @@ const RULES = [
       '2本の合計点で勝負'
     ]}
   ]},
-  { id:'dodge', icon:'🔥', title:'ドッジボール', time:{ A:'部首 8分 → 王様 8分', B:'部首① 6分 → 部首② 6分 → 王様 6分' }, blocks:[
+  { id:'dodge', icon:'🔥', title:'ドッジボール', time:{ A:'部首 8分 → 王様 8分', B:'部首 6分 → 王様 6分 → おかわり 6分' }, blocks:[
     { sub:'共通' },
     { ul:[
-      '内野7人＋外野1人（7人チームは内野6人）',
+      'どちらのチームも外野1人からスタート',
       '最初のボールは7人チームから',
       'キャッチ・顔面・ワンバンはセーフ',
       '外野は当てたら内野に戻れる',
@@ -531,8 +552,7 @@ const RULES = [
       '当てられたら封筒を相手の外野へ',
       '外野は中身を並べて漢字を作る',
       '先に完成 → 全員で叫んだら勝ち',
-      '時間切れは、正しいパーツが多い方の勝ち',
-      '7人チームは部首ドッジのときだけ全員内野'
+      '時間切れは、正しいパーツが多い方の勝ち'
     ]},
     { sub:'王様ドッジ 👑' },
     { ul:[
@@ -540,6 +560,10 @@ const RULES = [
       '王様は内野にいること',
       '王様が当たったら「王様でした！」→ 負け',
       '時間切れは、内野が多い方の勝ち'
+    ]},
+    { sub:'おかわり 🍽' },
+    { ul:[
+      '時間が余ったら、部首か王様をもう1試合'
     ]}
   ]},
   { id:'relay', icon:'🏃', title:'障害物リレー', blocks:[
@@ -567,6 +591,10 @@ const RULES = [
       '落としたら、その場からやり直し',
       '風船がダメなら ③→スプーンリレー、④→紙コップタワー'
     ], plans:['B'] },
+    { sub:'おかわり 🍽' },
+    { ul:[
+      '時間が余ったら、リレーをする'
+    ]},
     { warn:[
       'ぐるぐるバットの後は周りを空けて、横に1人つく',
       'おんぶは体格が近い人どうしで'
@@ -588,7 +616,7 @@ const CHECKLIST = [
     'コーン・目印'
   ]},
   { group:'ドッジ', items:[
-    '部首カード14枚（Bは①②で28枚・袋を分ける）',
+    '部首カード14枚＋おかわり用14枚（袋を分ける）',
     '封筒（2つ折りの紙でもOK）',
     '王様を書く紙2枚＋ペン'
   ]},
@@ -639,7 +667,9 @@ function normState(s) {
   const members = Array.isArray(s.members) ? s.members
     .filter(m => m && typeof m.name === 'string' && m.name.trim())
     .map(m => ({ id: String(m.id || Math.random()), name: m.name.trim().slice(0, 12), team: (m.team === 'red' || m.team === 'white') ? m.team : null })) : [];
-  return { plan: PLANS[s.plan] ? s.plan : DEFAULT_PLAN, results: (s.results && typeof s.results === 'object') ? s.results : {}, members, t: Number(s.t) || 0 };
+  const ex = (s.extra && typeof s.extra === 'object') ? s.extra : {}, extra = {};
+  for (const k in EXTRAS) extra[k] = EXTRAS[k].options.some(o => o.id === ex[k]) ? ex[k] : null;
+  return { plan: PLANS[s.plan] ? s.plan : DEFAULT_PLAN, results: (s.results && typeof s.results === 'object') ? s.results : {}, members, extra, t: Number(s.t) || 0 };
 }
 let state = normState(load(LS.score, null));
 let checks = load(LS.check, {});
@@ -691,7 +721,7 @@ function renderHome() {
     <div class="v">${esc(EVENT.place)}</div>
     <div class="s">${esc(EVENT.access)}</div>
     <a class="btn" href="${esc(EVENT.mapUrl)}" target="_blank" rel="noopener">📍 地図を開く</a>`;
-  const t = now(), sch = PLANS[plan()].schedule;
+  const t = now(), view = scheduleView(), sch = view.filter(it => !it.untimed);
   const first = at(sch[0].start), start = at(EVENT.start), end = at(EVENT.end);
   let html = '';
   if (t < first) {
@@ -701,7 +731,7 @@ function renderHome() {
   } else {
     const i = sch.findIndex(it => t >= at(it.start) && t < at(it.end));
     if (i >= 0) {
-      const it = sch[i], nx = sch[i + 1], s = at(it.start), e = at(it.end);
+      const it = sch[i], nx = view[view.indexOf(it) + 1], s = at(it.start), e = at(it.end);
       const pct = Math.min(100, Math.max(0, (t - s) / (e - s) * 100));
       html = `<div class="card nowcard">
         <span class="badge now">NOW</span>
@@ -713,7 +743,7 @@ function renderHome() {
       </div>`;
       if (nx) html += `<a class="card nextcard" href="#program">
         <span class="badge next">NEXT</span>
-        <div><div class="nexttitle">${esc(nx.title)}</div><div class="nexttime">${esc(nx.start)}〜</div></div>
+        <div><div class="nexttitle">${esc(nx.title)}</div><div class="nexttime">${nx.untimed ? '時間が余ったら' : esc(nx.start) + '〜'}</div></div>
       </a>`;
     }
   }
@@ -721,14 +751,30 @@ function renderHome() {
 }
 
 // ---- ② プログラム ----
+// 幹事が選んだ「おかわり」を反映したタイムテーブル
+const extraOpt = k => EXTRAS[k].options.find(o => o.id === state.extra[k]) || null;
+function scheduleView() {
+  const out = PLANS[plan()].schedule.map(it => {
+    if (!it.extra) return it;
+    const o = extraOpt(it.extra);
+    return o ? { ...it, title: o.title } : { ...it, title: '時間が余ったら もう1試合', type: 'break', rule: null };
+  });
+  for (const k in EXTRAS) {
+    const o = extraOpt(k);
+    if (!o || out.some(it => it.extra === k)) continue;
+    let i = -1; out.forEach((it, j) => { if (it.rule === EXTRAS[k].after) i = j; });
+    if (i >= 0) out.splice(i + 1, 0, { start: '', end: '', untimed: true, extra: k, title: o.title, note: '時間が余ったら', type: 'game', rule: EXTRAS[k].after });
+  }
+  return out;
+}
 function renderProgram() {
   const t = now();
-  $('#sched').innerHTML = PLANS[plan()].schedule.map(it => {
-    const s = at(it.start), e = at(it.end);
-    const st = (t >= s && t < e) ? 'now' : (t >= e ? 'past' : '');
+  $('#sched').innerHTML = scheduleView().map(it => {
+    const s = at(it.start || '0:00'), e = at(it.end || '0:00');
+    const st = it.untimed ? '' : (t >= s && t < e) ? 'now' : (t >= e ? 'past' : '');
     const tag = it.rule ? 'a' : 'div';
     return `<${tag} class="srow ${it.type} ${st}"${it.rule ? ` href="#rules/${it.rule}"` : ''}>
-      <div class="tm">${esc(it.start)}</div>
+      <div class="tm">${it.untimed ? '＋' : esc(it.start)}</div>
       <div><div class="tt">${esc(it.title)}</div>${it.note && it.type !== 'break' ? `<div class="nt">${esc(it.note)}</div>` : ''}</div>
       <div class="go">${it.rule ? '›' : ''}</div>
     </${tag}>`;
@@ -767,8 +813,19 @@ function renderRules() {
 function openOnly(el) { $$('details.rule').forEach(d => { if (d !== el) d.open = false; }); el.open = true; }
 
 // ---- ④ 得点 ----
+function scoreItems() {
+  const items = SCORE_ITEMS[plan()].slice();
+  const anchor = { dodge: 'king', relay: 'relay_final' };
+  for (const k in EXTRAS) {
+    const o = extraOpt(k);
+    if (!o) continue;
+    const i = items.findIndex(x => x.id === anchor[k]);
+    items.splice(i >= 0 ? i + 1 : items.length, 0, { id: 'extra_' + k, name: o.title, pts: o.pts });
+  }
+  return items;
+}
 function totals() {
-  const items = SCORE_ITEMS[plan()];
+  const items = scoreItems();
   let red = 0, white = 0, left = 0, max = 0;
   for (const it of items) {
     max += it.pts;
@@ -811,9 +868,14 @@ function renderScore() {
 // ---- ⑤ 幹事 ----
 function renderStaff() {
   renderRadicalStaff();
+  $('#staffExtras').innerHTML = Object.entries(EXTRAS).map(([k, x]) => `
+    <div class="exrow"><div class="exlbl">${esc(x.label)}</div>
+      <div class="exbtns">${[{ id: '', short: 'なし' }].concat(x.options).map(o =>
+        `<button class="${(state.extra[k] || '') === o.id ? 'on' : ''}" data-extra="${k}" data-val="${o.id}">${esc(o.short)}</button>`).join('')}</div>
+    </div>`).join('');
   $('#staffPlanSeg').innerHTML = Object.entries(PLANS).map(([k, p]) =>
     `<button class="${k === plan() ? 'on' : ''}" data-plan="${k}"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></button>`).join('');
-  $('#staffEntries').innerHTML = SCORE_ITEMS[plan()].map(it => {
+  $('#staffEntries').innerHTML = scoreItems().map(it => {
     const w = state.results[it.id];
     return `<div class="entry">
       <div class="h"><b>${esc(it.name)}</b><span>${it.pts}点</span></div>
@@ -842,7 +904,7 @@ function renderChecklist() {
 }
 function renderRadicalStaff() {
   const rounds = RADICAL.filter(forPlan);
-  $('#radicalStaff').innerHTML = rounds.map(rd => (rounds.length > 1 ? `<div class="odlbl" style="margin-top:0">${esc(rd.label)}</div>` : '') + rd.cards.map(r => `
+  $('#radicalStaff').innerHTML = `<p class="muted" style="margin:0 0 24px;font-size:14px;font-weight:700">7人チームは内野が6人なので、そのチームが持つ方はハズレを1枚抜く</p>` + rounds.map(rd => (rounds.length > 1 ? `<div class="odlbl" style="margin-top:0">${esc(rd.label)}</div>` : '') + rd.cards.map(r => `
     <div class="env">
       <div class="h">${fmt(TEAM[r.team].label)}のお題 <span style="font-family:'Dela Gothic One';font-size:24px">${esc(r.odai)}</span></div>
       <div class="lbl">パーツ</div><div class="parts">${r.parts.map(p => `<span>${esc(p)}</span>`).join('')}</div>
@@ -972,6 +1034,12 @@ function toast(msg) {
 
 // ---- イベント ----
 document.addEventListener('click', e => {
+  const xb = e.target.closest('#staffExtras button');
+  if (xb) {
+    const k = xb.dataset.extra, v = xb.dataset.val || null;
+    if (state.extra[k] !== v) { state.extra = { ...state.extra, [k]: v }; const o = extraOpt(k); commit(o ? `${o.title}をします` : `${EXTRAS[k].label}のおかわりはなし`); }
+    return;
+  }
   const sp = e.target.closest('#staffPlanSeg button');
   if (sp) { if (sp.dataset.plan !== plan()) { state.plan = sp.dataset.plan; commit(`${PLANS[state.plan].name}にしました`); } return; }
   const mb = e.target.closest('.mem button');
@@ -988,7 +1056,7 @@ document.addEventListener('click', e => {
   }
   const win = e.target.closest('.win2 button');
   if (win) {
-    const id = win.dataset.id, team = win.dataset.team, it = SCORE_ITEMS[plan()].find(x => x.id === id);
+    const id = win.dataset.id, team = win.dataset.team, it = scoreItems().find(x => x.id === id);
     if (state.results[id] === team) { delete state.results[id]; commit(`${it.name}：取り消し`); }
     else { state.results[id] = team; commit(`${it.name}：${TEAM[team].label}の勝ち`); }
     return;
