@@ -170,6 +170,29 @@ details.rule[open] summary .chev{transform:rotate(180deg);color:var(--y)}
 .seg button b{display:block;font-size:18px;font-weight:800}
 .seg button small{font-size:12px;font-weight:700}
 .seg button.on{background:var(--y);color:#1d1600;border-color:var(--y)}
+.memadd{display:grid;grid-template-columns:1fr auto;gap:10px}
+.memadd input{min-width:0;font:inherit;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+.memadd input:focus{border-color:var(--y)}
+.memadd .btn{margin:0;width:auto;padding:12px 20px}
+.memcount{display:flex;gap:10px;justify-content:center;margin:22px 0 6px;font-size:14px;font-weight:800}
+.memcount:empty{display:none}
+.mem{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mem:last-child{border-bottom:0;padding-bottom:0}
+.mem .nm{flex:1;font-weight:800;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem button{border-radius:10px;padding:6px 12px;font-weight:800;font-size:14px;background:transparent;flex:none}
+.mem .tr{border:2px solid var(--red);color:#ff9497}
+.mem .tw{border:2px solid rgba(245,245,245,.7);color:#fff}
+.mem .tr.on{background:var(--red);color:#fff}
+.mem .tw.on{background:var(--white);color:#0B1024;border-color:var(--white)}
+.mem .del{border:0;color:var(--muted);padding:6px 8px}
+.mem .del.arm{background:var(--red);color:#fff}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.teams .tcol{border-radius:20px;padding:18px 16px}
+.teams .tcol.red{background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.5)}
+.teams .tcol.white{background:rgba(245,245,245,.07);border:1px solid rgba(245,245,245,.5)}
+.teams .th{font-weight:800;font-size:14px;margin-bottom:8px}
+.teams .tn{font-weight:700;font-size:16px;line-height:1.5;padding:5px 0;overflow-wrap:anywhere}
+.undecided{text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin-top:16px}
 .entry{padding:20px 0;border-bottom:1px solid var(--line)}
 .entry:first-child{padding-top:0}
 .entry:last-child{border-bottom:0;padding-bottom:0}
@@ -288,6 +311,7 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
     <h2 class="pt">得点</h2>
     <div id="scoreBoard"></div>
     <div class="card" id="scoreTable"></div>
+    <div id="teamArea"></div>
     <div class="sync" id="syncLbl"></div>
   </section>
 
@@ -327,6 +351,16 @@ footer a{color:var(--muted);font-size:12px;opacity:.7}
     <div class="card">
       <div class="seg" id="staffPlanSeg"></div>
       <div class="sync" id="syncLbl2" style="margin-top:18px"></div>
+    </div>
+
+    <h3 class="st">メンバー</h3>
+    <div class="card">
+      <form id="memForm" class="memadd" autocomplete="off">
+        <input id="memIn" maxlength="12" placeholder="名前を入力" aria-label="名前">
+        <button class="btn" type="submit">追加</button>
+      </form>
+      <div class="memcount" id="memCount"></div>
+      <div id="memList"></div>
     </div>
 
     <h3 class="st">得点の入力</h3>
@@ -373,7 +407,7 @@ const EVENT = {
   dateLabel: '12月13日（日）',
   start: '17:00',
   end: '19:00',
-  meet: '16:50',
+  meet: '16:40',
   place: 'フットサルロード戸田',
   access: '戸田駅から徒歩8分',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=35.8122815,139.6680621&query_place_id=ChIJ58AyuiDrGGARNKX9vol9F_8'
@@ -389,7 +423,7 @@ const PLANS = {
   A: {
     name: 'プランA', sub: 'フットボールあり',
     schedule: [
-      { start:'16:50', end:'17:00', title:'集合・着替え',  note:'',                  type:'break', rule:null },
+      { start:'16:40', end:'17:00', title:'集合・着替え',  note:'',                  type:'break', rule:null },
       { start:'17:00', end:'17:08', title:'開会式',        note:'チーム分け',         type:'game',  rule:'opening' },
       { start:'17:08', end:'17:12', title:'準備運動',      note:'',                  type:'break', rule:null },
       { start:'17:12', end:'17:32', title:'バスケ🏀',      note:'8分×2本',           type:'game',  rule:'basket' },
@@ -406,7 +440,7 @@ const PLANS = {
   B: {
     name: 'プランB', sub: 'フットボールなし',
     schedule: [
-      { start:'16:50', end:'17:00', title:'集合・着替え',       note:'',                  type:'break', rule:null },
+      { start:'16:40', end:'17:00', title:'集合・着替え',       note:'',                  type:'break', rule:null },
       { start:'17:00', end:'17:08', title:'開会式',             note:'チーム分け',         type:'game',  rule:'opening' },
       { start:'17:08', end:'17:12', title:'準備運動',           note:'',                  type:'break', rule:null },
       { start:'17:12', end:'17:35', title:'バスケ🏀',           note:'10分×2本',          type:'game',  rule:'basket' },
@@ -590,7 +624,10 @@ function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); retur
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 function normState(s) {
   s = (s && typeof s === 'object') ? s : {};
-  return { plan: PLANS[s.plan] ? s.plan : DEFAULT_PLAN, results: (s.results && typeof s.results === 'object') ? s.results : {}, t: Number(s.t) || 0 };
+  const members = Array.isArray(s.members) ? s.members
+    .filter(m => m && typeof m.name === 'string' && m.name.trim())
+    .map(m => ({ id: String(m.id || Math.random()), name: m.name.trim().slice(0, 12), team: (m.team === 'red' || m.team === 'white') ? m.team : null })) : [];
+  return { plan: PLANS[s.plan] ? s.plan : DEFAULT_PLAN, results: (s.results && typeof s.results === 'object') ? s.results : {}, members, t: Number(s.t) || 0 };
 }
 let state = normState(load(LS.score, null));
 let checks = load(LS.check, {});
@@ -748,6 +785,14 @@ function renderScore() {
     return `<div class="sitem"><span class="n">${esc(it.name)}</span><span class="p">${it.pts}点</span>
       ${w ? `<span class="res ${w}">${TEAM[w].label}</span>` : `<span class="res none">—</span>`}</div>`;
   }).join('');
+  const ms = state.members, by = tm => ms.filter(m => m.team === tm);
+  const undecided = by(null).length;
+  $('#teamArea').innerHTML = (by('red').length + by('white').length) ? `
+    <h3 class="st">メンバー</h3>
+    <div class="teams">${['red', 'white'].map(tm => `
+      <div class="tcol ${tm}"><div class="th">${TEAM[tm].name}（${by(tm).length}人）</div>
+        ${by(tm).map(m => `<div class="tn">${esc(m.name)}</div>`).join('') || '<div class="tn muted">—</div>'}</div>`).join('')}
+    </div>${undecided ? `<div class="undecided">チーム未定 ${undecided}人</div>` : ''}` : '';
 }
 
 // ---- ⑤ 幹事 ----
@@ -763,6 +808,14 @@ function renderStaff() {
         <button class="ww ${w === 'white' ? 'on' : ''}" data-id="${it.id}" data-team="white">⚪ 白の勝ち</button>
       </div></div>`;
   }).join('');
+  const ms = state.members, n = tm => ms.filter(m => m.team === tm).length;
+  $('#memCount').innerHTML = ms.length ? `<span class="tm-red">🔴赤 ${n('red')}人</span><span class="tm-white">⚪白 ${n('white')}人</span><span class="muted">未定 ${n(null)}人</span>` : '';
+  $('#memList').innerHTML = ms.map(m => `<div class="mem" data-id="${esc(m.id)}">
+      <span class="nm">${esc(m.name)}</span>
+      <button class="tr ${m.team === 'red' ? 'on' : ''}" data-act="red">赤</button>
+      <button class="tw ${m.team === 'white' ? 'on' : ''}" data-act="white">白</button>
+      <button class="del" data-act="del" aria-label="削除">✕</button>
+    </div>`).join('');
 }
 function renderChecklist() {
   const all = CHECKLIST.flatMap((g, gi) => g.items.map((_, ii) => `${gi}-${ii}`));
@@ -795,12 +848,20 @@ function applyState(s) {
   renderHome(); renderProgram(); renderScore(); renderStaff();
   if (state.plan !== rulesPlan) renderRules();
 }
+// 送信は1件ずつ順番に。送信中に変更があれば、終わってから最新の状態をもう一度送る
+let pubBusy = false, pubDirty = false;
 async function publish() {
   if (!SHARE.topic) return;
-  try {
-    const r = await fetch('https://ntfy.sh/' + encodeURIComponent(SHARE.topic), { method: 'POST', body: JSON.stringify(state) });
-    if (!r.ok) throw new Error(r.status);
-  } catch { toast('⚠️ 送信できませんでした。もう一度押してください'); }
+  if (pubBusy) { pubDirty = true; return; }
+  pubBusy = true;
+  do {
+    pubDirty = false;
+    try {
+      const r = await fetch('https://ntfy.sh/' + encodeURIComponent(SHARE.topic), { method: 'POST', body: JSON.stringify(state) });
+      if (!r.ok) throw new Error(r.status);
+    } catch { toast('⚠️ 送信できませんでした。もう一度押してください'); }
+  } while (pubDirty);
+  pubBusy = false;
 }
 function commit(msg) { state.t = Date.now(); applyState(state); publish(); if (msg) toast(msg); }
 function startSync() {
@@ -898,6 +959,18 @@ function toast(msg) {
 document.addEventListener('click', e => {
   const sp = e.target.closest('#staffPlanSeg button');
   if (sp) { if (sp.dataset.plan !== plan()) { state.plan = sp.dataset.plan; commit(`${PLANS[state.plan].name}にしました`); } return; }
+  const mb = e.target.closest('.mem button');
+  if (mb) {
+    const id = mb.closest('.mem').dataset.id, m = state.members.find(x => x.id === id), act = mb.dataset.act;
+    if (!m) return;
+    if (act === 'del') {
+      if (!mb.classList.contains('arm')) { mb.classList.add('arm'); mb.textContent = '削除'; setTimeout(() => { if (mb.isConnected) { mb.classList.remove('arm'); mb.textContent = '✕'; } }, 3000); return; }
+      state.members = state.members.filter(x => x.id !== id); commit(`${m.name}を削除しました`);
+    } else {
+      m.team = m.team === act ? null : act; commit();
+    }
+    return;
+  }
   const win = e.target.closest('.win2 button');
   if (win) {
     const id = win.dataset.id, team = win.dataset.team, it = SCORE_ITEMS[plan()].find(x => x.id === id);
@@ -909,6 +982,15 @@ document.addEventListener('click', e => {
   if (pre) { timerSet(Number(pre.dataset.min)); return; }
   const sum = e.target.closest('details.rule summary');
   if (sum) { const d = sum.parentElement; if (!d.open) { e.preventDefault(); openOnly(d); } }
+});
+$('#memForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#memIn').value.trim().slice(0, 12);
+  if (!name) return;
+  if (state.members.some(m => m.name === name)) { toast(`${name}はもう登録されています`); return; }
+  state.members = state.members.concat({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, team: null });
+  $('#memIn').value = ''; $('#memIn').focus();
+  commit(`${name}を追加しました`);
 });
 $('#resetAsk').addEventListener('click', () => { $('#resetBox').classList.remove('hide'); $('#resetAsk').classList.add('hide'); });
 $('#resetNo').addEventListener('click', () => { $('#resetBox').classList.add('hide'); $('#resetAsk').classList.remove('hide'); });
